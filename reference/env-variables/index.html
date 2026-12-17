@@ -1,0 +1,6024 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://documentation-meet.beta.numerique.gouv.fr/reference/env-variables/">
+      
+      
+      
+      
+        <link rel="prev" href="../external-api-addons/">
+      
+      
+        <link rel="next" href="https://github.com/suitenumerique/meet/blob/main/CHANGELOG.md">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Environment Variables - LaSuite Meet Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="LaSuite Meet Documentation" class="md-header__button md-logo" aria-label="LaSuite Meet Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LaSuite Meet Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Environment Variables
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/suitenumerique/meet" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    suitenumerique/meet
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LaSuite Meet Documentation" class="md-nav__button md-logo" aria-label="LaSuite Meet Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    LaSuite Meet Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/suitenumerique/meet" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    suitenumerique/meet
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Meet
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Using Meet
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/features-controls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Features & Controls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recording & Transcription
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Accessibility & Shortcuts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/large-meeting-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Large meetings and classes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/phone-or-weak-connection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phone or weak connection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/deaf-hard-of-hearing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deaf and hard-of-hearing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/blind-low-vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blind and low-vision
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/sign-language-interpreter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sign-language interpreters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FAQ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/how-meet-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Meet works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Self-Hosting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Self-Hosting
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/compose/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick Start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Customizing Meet
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker Compose
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Docker Compose
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/compose/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prerequisites
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/compose/deployment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deployment Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/compose/reverse-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reverse Proxy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kubernetes / Helm
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Kubernetes / Helm
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/kubernetes/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prerequisites
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/kubernetes/helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Helm Deployment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/scalingo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scalingo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Configuration
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/livekit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LiveKit & TURN
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Firewall & Ports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SSO & Authentication
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recording
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/transcription/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI Transcription
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/subtitles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real-time Subtitles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/telephony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Telephony
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Email (SMTP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/theming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Theming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/outlook-addin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Outlook Add-in
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operating
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operating
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Security
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/room-purge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Room purge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/audit-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Audit logging
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Check your install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Integrating
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Integrating
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  External API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Routes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API Routes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../swagger.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application token
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../swagger.html?urls.primaryName=User%27s%20OIDC%20token" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User's OIDC token
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-api-addons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Add-ons
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment Variables
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment Variables
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#start-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Start here
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Backend
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backend">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Database
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redis-celery-and-presence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Redis, Celery and presence
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentication-oidc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authentication (OIDC)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#livekit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LiveKit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rooms-and-waiting-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rooms and waiting room
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#room-purge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Room purge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#email" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Email
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#object-storage-s3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Object storage (S3)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recording" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recording
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transcription" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transcription
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-collector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Metadata collector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subtitles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subtitles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telephony" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Telephony
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roomkit-meeting-room-sip-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Roomkit (meeting-room SIP devices)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Frontend
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-backgrounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Custom backgrounds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Connection test
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-api-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        External API (applications)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-access-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        User access tokens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-api-oidc-resource-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        External API (user's OIDC token)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-api-menshen-token-exchange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        External API (Menshen token exchange)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-ons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add-ons
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CORS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging-and-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Logging and monitoring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audit logging
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analytics-and-marketing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Analytics and marketing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advanced" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Advanced
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary service
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tenants" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tenants
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Storage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speech-to-text-whisperx" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Speech-to-text (WhisperX)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summaries-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summaries (LLM)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lasuite-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LaSuite Docs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queues-and-webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Queues and webhooks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Monitoring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#subtitles-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subtitles agent
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-collector-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Metadata collector agent
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/suitenumerique/meet/blob/main/CHANGELOG.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Contributing
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/develop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Develop locally
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/code-tour/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Code tour
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/suitenumerique/meet/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pull requests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#start-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Start here
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Backend
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backend">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Database
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redis-celery-and-presence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Redis, Celery and presence
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentication-oidc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authentication (OIDC)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#livekit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LiveKit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rooms-and-waiting-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rooms and waiting room
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#room-purge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Room purge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#email" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Email
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#object-storage-s3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Object storage (S3)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recording" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recording
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transcription" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transcription
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-collector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Metadata collector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subtitles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subtitles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telephony" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Telephony
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roomkit-meeting-room-sip-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Roomkit (meeting-room SIP devices)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Frontend
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-backgrounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Custom backgrounds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Connection test
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-api-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        External API (applications)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-access-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        User access tokens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-api-oidc-resource-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        External API (user's OIDC token)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-api-menshen-token-exchange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        External API (Menshen token exchange)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-ons" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add-ons
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CORS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging-and-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Logging and monitoring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audit logging
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analytics-and-marketing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Analytics and marketing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advanced" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Advanced
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary service
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tenants" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tenants
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Storage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speech-to-text-whisperx" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Speech-to-text (WhisperX)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summaries-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summaries (LLM)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lasuite-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LaSuite Docs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queues-and-webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Queues and webhooks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Monitoring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#subtitles-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subtitles agent
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-collector-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Metadata collector agent
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/suitenumerique/meet/edit/main/docs/reference/env-variables.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/suitenumerique/meet/raw/main/docs/reference/env-variables.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-code-2" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5M5 16l-3 3 3 3M9 22l3-3-3-3"/></svg>
+      </span>
+      <span class="md-visually-hidden">View source of this page</span>
+    </a>
+  
+
+
+<h1 id="environment-variables">Environment Variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h1>
+<p>Look up each environment variable a Meet server reads, required or optional, with its default and its meaning.</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Where the variables go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#backend">Backend</a></td>
+<td><code>env.d/common</code> with Docker Compose, <code>backend.envVars</code> in the Helm chart</td>
+</tr>
+<tr>
+<td><a href="#summary-service">Summary service</a></td>
+<td><code>env.d/summary</code>, with transcription only</td>
+</tr>
+<tr>
+<td><a href="#agents">Agents</a></td>
+<td>Each agent container's environment, with real-time subtitles or the metadata collector only</td>
+</tr>
+</tbody>
+</table>
+<p>Set <code>&lt;NAME&gt;_FILE</code> to a file's path to read a backend secret from that file, the way Docker and Kubernetes mount secrets.</p>
+<p>It works for every variable holding a single secret, such as <a href="#DJANGO_SECRET_KEY"><code>DJANGO_SECRET_KEY</code></a>, <a href="#DB_PASSWORD"><code>DB_PASSWORD</code></a> or <a href="#OIDC_RP_CLIENT_SECRET"><code>OIDC_RP_CLIENT_SECRET</code></a>, and the file wins over <code>&lt;NAME&gt;</code>.</p>
+<h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
+<p>A production backend does not start, or no one can log in, without these:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What to set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#DJANGO_CONFIGURATION"><code>DJANGO_CONFIGURATION</code></a></td>
+<td><code>Production</code> on a server, <code>Development</code> or <code>Test</code> locally. The default needs development-only packages the published image does not include.</td>
+</tr>
+<tr>
+<td><a href="#DJANGO_SECRET_KEY"><code>DJANGO_SECRET_KEY</code></a></td>
+<td>50+ character random string for cryptographic signing. Rotating it signs everyone out</td>
+</tr>
+<tr>
+<td><a href="#DJANGO_ALLOWED_HOSTS"><code>DJANGO_ALLOWED_HOSTS</code></a></td>
+<td>Comma-separated list of allowed hostnames</td>
+</tr>
+<tr>
+<td><a href="#DB_HOST"><code>DB_HOST</code></a></td>
+<td>PostgreSQL hostname</td>
+</tr>
+<tr>
+<td><a href="#DB_NAME"><code>DB_NAME</code></a></td>
+<td>Database name</td>
+</tr>
+<tr>
+<td><a href="#DB_USER"><code>DB_USER</code></a></td>
+<td>Database user</td>
+</tr>
+<tr>
+<td><a href="#DB_PASSWORD"><code>DB_PASSWORD</code></a></td>
+<td>Database password</td>
+</tr>
+<tr>
+<td><a href="#DATABASE_URL"><code>DATABASE_URL</code></a></td>
+<td>Full database URL, such as <code>postgres://user:pass@host:5432/name</code>, in place of the four <code>DB_</code> variables</td>
+</tr>
+<tr>
+<td><a href="#OIDC_RP_CLIENT_SECRET"><code>OIDC_RP_CLIENT_SECRET</code></a></td>
+<td>OIDC client secret</td>
+</tr>
+<tr>
+<td><a href="#OIDC_OP_JWKS_ENDPOINT"><code>OIDC_OP_JWKS_ENDPOINT</code></a></td>
+<td>OIDC JWKS URL</td>
+</tr>
+<tr>
+<td><a href="#OIDC_OP_AUTHORIZATION_ENDPOINT"><code>OIDC_OP_AUTHORIZATION_ENDPOINT</code></a></td>
+<td>OIDC authorization URL</td>
+</tr>
+<tr>
+<td><a href="#OIDC_OP_TOKEN_ENDPOINT"><code>OIDC_OP_TOKEN_ENDPOINT</code></a></td>
+<td>OIDC token exchange URL</td>
+</tr>
+<tr>
+<td><a href="#OIDC_OP_USER_ENDPOINT"><code>OIDC_OP_USER_ENDPOINT</code></a></td>
+<td>OIDC userinfo URL</td>
+</tr>
+<tr>
+<td><a href="#LIVEKIT_API_KEY"><code>LIVEKIT_API_KEY</code></a></td>
+<td>LiveKit API key. Must match a key under <code>keys:</code> in <code>livekit-server.yaml</code>, or <code>livekit.keys</code> in <code>livekit-values.yaml</code> on Kubernetes</td>
+</tr>
+<tr>
+<td><a href="#LIVEKIT_API_SECRET"><code>LIVEKIT_API_SECRET</code></a></td>
+<td>LiveKit API secret, the value of that key under <code>keys:</code>. 32+ characters: anyone holding it can forge tokens for your LiveKit server, so rotate it at once if it leaks</td>
+</tr>
+<tr>
+<td><a href="#LIVEKIT_API_URL"><code>LIVEKIT_API_URL</code></a></td>
+<td><strong>Public</strong> LiveKit URL, e.g. <code>https://livekit.example.com</code>. Browsers receive it and the backend calls it, so it cannot be the Docker-internal address.</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else has a working default. The optional features are off until
+their switch is set:</p>
+<ul>
+<li><a href="#RECORDING_ENABLE"><code>RECORDING_ENABLE</code></a>, <a href="#ROOM_SUBTITLE_ENABLED"><code>ROOM_SUBTITLE_ENABLED</code></a>, <a href="#ROOM_TELEPHONY_ENABLED"><code>ROOM_TELEPHONY_ENABLED</code></a>, <a href="#FILE_UPLOAD_ENABLED"><code>FILE_UPLOAD_ENABLED</code></a>: one each</li>
+<li>the external API: <a href="#EXTERNAL_API_ENABLED"><code>EXTERNAL_API_ENABLED</code></a>, plus <a href="#APPLICATION_ENABLED"><code>APPLICATION_ENABLED</code></a> for application tokens</li>
+<li>add-ons: <a href="#ADDONS_ENABLED"><code>ADDONS_ENABLED</code></a> and <a href="#EXTERNAL_API_ENABLED"><code>EXTERNAL_API_ENABLED</code></a></li>
+<li>Meet in another application's iframe: <a href="#USER_ACCESS_TOKEN_ENABLED"><code>USER_ACCESS_TOKEN_ENABLED</code></a> and the external API</li>
+<li>the room purge: <a href="#ROOM_INACTIVITY_DELETION_DAYS"><code>ROOM_INACTIVITY_DELETION_DAYS</code></a> or <a href="#ROOM_DELETED_RETENTION_DAYS"><code>ROOM_DELETED_RETENTION_DAYS</code></a></li>
+</ul>
+<h2 id="backend">Backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
+<h3 id="core">Core<a class="headerlink" href="#core" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="DJANGO_SETTINGS_MODULE">DJANGO_SETTINGS_MODULE</code></td>
+<td>No</td>
+<td><code>meet.settings</code></td>
+<td>The only value. <code>wsgi.py</code>, <code>manage.py</code> and the Celery app set it when it is missing.</td>
+</tr>
+<tr>
+<td><code id="DJANGO_CONFIGURATION">DJANGO_CONFIGURATION</code></td>
+<td><strong>Yes</strong></td>
+<td><code>Development</code></td>
+<td><code>Production</code> on a server, <code>Development</code> or <code>Test</code> locally. The default needs development-only packages the published image does not include.</td>
+</tr>
+<tr>
+<td><code id="DJANGO_SECRET_KEY">DJANGO_SECRET_KEY</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>50+ character random string for cryptographic signing. Rotating it signs everyone out</td>
+</tr>
+<tr>
+<td><code id="DJANGO_ALLOWED_HOSTS">DJANGO_ALLOWED_HOSTS</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>Comma-separated list of allowed hostnames</td>
+</tr>
+<tr>
+<td><code id="DJANGO_CSRF_TRUSTED_ORIGINS">DJANGO_CSRF_TRUSTED_ORIGINS</code></td>
+<td>No</td>
+<td>--</td>
+<td>Comma-separated HTTPS origins allowed to send form posts from another domain. Requests from Meet's own domain, through the reverse proxy, need nothing here</td>
+</tr>
+<tr>
+<td><code id="NUM_PROXIES">NUM_PROXIES</code></td>
+<td>No</td>
+<td><code>1</code></td>
+<td>Proxies in front of the backend that append to <code>X-Forwarded-For</code>; rate limits and audit events read the client's address that many entries from the right. If it is too low, every client gets a proxy's address; if it is too high, a client can pick its own. The Docker Compose template sets <code>2</code>: the reverse proxy and the frontend's nginx</td>
+</tr>
+<tr>
+<td><code id="DJANGO_LANGUAGE_CODE">DJANGO_LANGUAGE_CODE</code></td>
+<td>No</td>
+<td><code>en-us</code></td>
+<td>Default language code for the Django backend</td>
+</tr>
+<tr>
+<td><code id="DJANGO_LANGUAGES">DJANGO_LANGUAGES</code></td>
+<td>No</td>
+<td>English, French, Dutch, German, Spanish</td>
+<td>Languages a user's profile can store, as <code>code,name</code> pairs separated by <code>;</code>, e.g. <code>en-us,English;fr-fr,French</code>. The interface's language picker keeps its own fixed list.</td>
+</tr>
+<tr>
+<td><code id="SESSION_COOKIE_AGE">SESSION_COOKIE_AGE</code></td>
+<td>No</td>
+<td><code>43200</code></td>
+<td>Session cookie lifetime in seconds, 12 hours by default</td>
+</tr>
+<tr>
+<td><code id="DJANGO_SUPERUSER_EMAIL">DJANGO_SUPERUSER_EMAIL</code></td>
+<td>Helm only</td>
+<td>--</td>
+<td>Email of the admin account the Helm chart's <code>createsuperuser</code> Job creates</td>
+</tr>
+<tr>
+<td><code id="DJANGO_SUPERUSER_PASSWORD">DJANGO_SUPERUSER_PASSWORD</code></td>
+<td>Helm only</td>
+<td>--</td>
+<td>That account's password</td>
+</tr>
+</tbody>
+</table>
+<h3 id="database">Database<a class="headerlink" href="#database" title="Permanent link">&para;</a></h3>
+<p><a href="#DATABASE_URL"><code>DATABASE_URL</code></a> takes precedence over the <code>DB_*</code> variables. The <code>DB_*</code> defaults
+are insecure values meant for local development: override every one of them in
+production.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="DB_HOST">DB_HOST</code></td>
+<td><strong>In production</strong></td>
+<td><code>localhost</code></td>
+<td>PostgreSQL hostname</td>
+</tr>
+<tr>
+<td><code id="DB_NAME">DB_NAME</code></td>
+<td><strong>In production</strong></td>
+<td><code>meet</code></td>
+<td>Database name</td>
+</tr>
+<tr>
+<td><code id="DB_USER">DB_USER</code></td>
+<td><strong>In production</strong></td>
+<td><code>dinum</code></td>
+<td>Database user</td>
+</tr>
+<tr>
+<td><code id="DB_PASSWORD">DB_PASSWORD</code></td>
+<td><strong>In production</strong></td>
+<td><code>pass</code></td>
+<td>Database password</td>
+</tr>
+<tr>
+<td><code id="DATABASE_URL">DATABASE_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Full database URL, such as <code>postgres://user:pass@host:5432/name</code>, in place of the <code>DB_*</code> variables</td>
+</tr>
+<tr>
+<td><code id="DB_PORT">DB_PORT</code></td>
+<td>No</td>
+<td><code>5432</code></td>
+<td>PostgreSQL port</td>
+</tr>
+<tr>
+<td><code id="DB_ENGINE">DB_ENGINE</code></td>
+<td>No</td>
+<td><code>django.db.backends.postgresql</code></td>
+<td>Django database backend</td>
+</tr>
+<tr>
+<td><code id="DB_PSYCOPG_POOL_ENABLED">DB_PSYCOPG_POOL_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Keep a pool of open connections in each backend process instead of opening one per request. The backend refuses to start with it on and an engine other than PostgreSQL.</td>
+</tr>
+<tr>
+<td><code id="DB_PSYCOPG_POOL_MIN_SIZE">DB_PSYCOPG_POOL_MIN_SIZE</code></td>
+<td>No</td>
+<td><code>1</code></td>
+<td>Connections each pool keeps open. Must not exceed <a href="#DB_PSYCOPG_POOL_MAX_SIZE"><code>DB_PSYCOPG_POOL_MAX_SIZE</code></a>.</td>
+</tr>
+<tr>
+<td><code id="DB_PSYCOPG_POOL_MAX_SIZE">DB_PSYCOPG_POOL_MAX_SIZE</code></td>
+<td>No</td>
+<td><code>3</code></td>
+<td>Most connections each pool opens</td>
+</tr>
+<tr>
+<td><code id="DB_PSYCOPG_POOL_TIMEOUT">DB_PSYCOPG_POOL_TIMEOUT</code></td>
+<td>No</td>
+<td><code>30.0</code></td>
+<td>Seconds a request waits for a free connection before failing</td>
+</tr>
+<tr>
+<td><code id="DB_PSYCOPG_POOL_MAX_IDLE">DB_PSYCOPG_POOL_MAX_IDLE</code></td>
+<td>No</td>
+<td><code>600.0</code></td>
+<td>Seconds an unused connection stays open before the pool closes it</td>
+</tr>
+</tbody>
+</table>
+<h3 id="redis-celery-and-presence">Redis, Celery and presence<a class="headerlink" href="#redis-celery-and-presence" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="REDIS_URL">REDIS_URL</code></td>
+<td>No</td>
+<td><code>redis://redis:6379/1</code></td>
+<td>Full Redis URL used for the Django cache backend</td>
+</tr>
+<tr>
+<td><code id="SESSION_ENGINE">SESSION_ENGINE</code></td>
+<td>No</td>
+<td><code>django.contrib.sessions.backends.cache</code></td>
+<td>Django session storage backend</td>
+</tr>
+<tr>
+<td><code id="CELERY_ENABLED">CELERY_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Run async tasks on a Celery worker, which retries a failed email up to five times. Without it, file deletion and recording emails run inline with no retry, and nothing closes a connection-test room whose participant stays past the token TTL.</td>
+</tr>
+<tr>
+<td><code id="CELERY_BROKER_URL">CELERY_BROKER_URL</code></td>
+<td>No</td>
+<td><code>redis://redis:6379/0</code></td>
+<td>Redis URL of Celery's message broker</td>
+</tr>
+<tr>
+<td><code id="CELERY_TASK_DEFAULT_QUEUE">CELERY_TASK_DEFAULT_QUEUE</code></td>
+<td>No</td>
+<td><code>meet-backend</code></td>
+<td>Default Celery queue name</td>
+</tr>
+<tr>
+<td><code id="CELERY_BROKER_TRANSPORT_OPTIONS">CELERY_BROKER_TRANSPORT_OPTIONS</code></td>
+<td>No</td>
+<td><code>{}</code></td>
+<td>Extra options passed to the Celery broker transport, as a JSON dict</td>
+</tr>
+<tr>
+<td><code id="PRESENCE_CACHE_TIMEOUT">PRESENCE_CACHE_TIMEOUT</code></td>
+<td>No</td>
+<td><code>3600</code></td>
+<td>Seconds a presence entry, which records who is connected to a room, is kept without a refresh</td>
+</tr>
+<tr>
+<td><code id="PRESENCE_CLEAR_ON_PARTICIPANT_LEFT">PRESENCE_CLEAR_ON_PARTICIPANT_LEFT</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Remove a participant's presence entry immediately when they leave, instead of waiting for the cache to expire</td>
+</tr>
+</tbody>
+</table>
+<h3 id="authentication-oidc">Authentication (OIDC)<a class="headerlink" href="#authentication-oidc" title="Permanent link">&para;</a></h3>
+<p>The browser login. See <a href="../../self-hosting/configuration/sso/">SSO &amp; Authentication</a> for per-provider values.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="OIDC_RP_CLIENT_SECRET">OIDC_RP_CLIENT_SECRET</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>OIDC client secret</td>
+</tr>
+<tr>
+<td><code id="OIDC_OP_JWKS_ENDPOINT">OIDC_OP_JWKS_ENDPOINT</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>OIDC JWKS URL</td>
+</tr>
+<tr>
+<td><code id="OIDC_OP_AUTHORIZATION_ENDPOINT">OIDC_OP_AUTHORIZATION_ENDPOINT</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>OIDC authorization URL</td>
+</tr>
+<tr>
+<td><code id="OIDC_OP_TOKEN_ENDPOINT">OIDC_OP_TOKEN_ENDPOINT</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>OIDC token exchange URL</td>
+</tr>
+<tr>
+<td><code id="OIDC_OP_USER_ENDPOINT">OIDC_OP_USER_ENDPOINT</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>OIDC userinfo URL</td>
+</tr>
+<tr>
+<td><code id="OIDC_RP_CLIENT_ID">OIDC_RP_CLIENT_ID</code></td>
+<td>No</td>
+<td><code>meet</code></td>
+<td>OIDC client ID</td>
+</tr>
+<tr>
+<td><code id="OIDC_OP_LOGOUT_ENDPOINT">OIDC_OP_LOGOUT_ENDPOINT</code></td>
+<td>No</td>
+<td>--</td>
+<td>OIDC logout URL</td>
+</tr>
+<tr>
+<td><code id="OIDC_OP_URL">OIDC_OP_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Issuer URL of the OIDC provider, e.g. <code>https://auth.example.com/realms/meet</code>. Checked as the <code>iss</code> of back-channel logout tokens, and required for the <a href="#external-api-oidc-resource-server">user's OIDC token</a> mode. It does not replace the <code>OIDC_OP_*_ENDPOINT</code> variables</td>
+</tr>
+<tr>
+<td><code id="OIDC_RP_SIGN_ALGO">OIDC_RP_SIGN_ALGO</code></td>
+<td>No</td>
+<td><code>RS256</code></td>
+<td>Token signing algorithm</td>
+</tr>
+<tr>
+<td><code id="OIDC_RP_SCOPES">OIDC_RP_SCOPES</code></td>
+<td>No</td>
+<td><code>openid email</code></td>
+<td>Requested OIDC scopes</td>
+</tr>
+<tr>
+<td><code id="OIDC_REDIRECT_REQUIRE_HTTPS">OIDC_REDIRECT_REQUIRE_HTTPS</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Require HTTPS for OIDC redirect URIs. <strong>Recommended in production.</strong></td>
+</tr>
+<tr>
+<td><code id="OIDC_USE_PKCE">OIDC_USE_PKCE</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Enable PKCE, Proof Key for Code Exchange. <strong>Recommended in production.</strong></td>
+</tr>
+<tr>
+<td><code id="OIDC_PKCE_CODE_CHALLENGE_METHOD">OIDC_PKCE_CODE_CHALLENGE_METHOD</code></td>
+<td>No</td>
+<td><code>S256</code></td>
+<td>PKCE challenge method. Keep the default</td>
+</tr>
+<tr>
+<td><code id="OIDC_PKCE_CODE_VERIFIER_SIZE">OIDC_PKCE_CODE_VERIFIER_SIZE</code></td>
+<td>No</td>
+<td><code>64</code></td>
+<td>Length of the random PKCE code verifier, from 43 to 128 characters</td>
+</tr>
+<tr>
+<td><code id="OIDC_CREATE_USER">OIDC_CREATE_USER</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Automatically create a local user if none exists on first login</td>
+</tr>
+<tr>
+<td><code id="OIDC_FALLBACK_TO_EMAIL_FOR_IDENTIFICATION">OIDC_FALLBACK_TO_EMAIL_FOR_IDENTIFICATION</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Fall back to matching users by email when no user has the <code>sub</code> the provider sent. Cannot be enabled together with <a href="#OIDC_ALLOW_DUPLICATE_EMAILS"><code>OIDC_ALLOW_DUPLICATE_EMAILS</code></a>.</td>
+</tr>
+<tr>
+<td><code id="OIDC_ALLOW_DUPLICATE_EMAILS">OIDC_ALLOW_DUPLICATE_EMAILS</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>When the email fallback is disabled, create a new user for an unknown <code>sub</code> even if its email is already used by another user. Otherwise, the login is refused. Emails are compared once stripped, with their ASCII letters lowercased.</td>
+</tr>
+<tr>
+<td><code id="OIDC_USER_SUB_FIELD_IMMUTABLE">OIDC_USER_SUB_FIELD_IMMUTABLE</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Prevent the <code>sub</code> claim from being changed once set on a user. Disable with care: this exists to stop account takeover via <code>sub</code> reassignment.</td>
+</tr>
+<tr>
+<td><code id="OIDC_OP_USER_ENDPOINT_FORMAT">OIDC_OP_USER_ENDPOINT_FORMAT</code></td>
+<td>No</td>
+<td><code>AUTO</code></td>
+<td>Format of the userinfo response: <code>AUTO</code> to detect it, <code>JWT</code> or <code>JSON</code></td>
+</tr>
+<tr>
+<td><code id="OIDC_OP_INTROSPECTION_ENDPOINT">OIDC_OP_INTROSPECTION_ENDPOINT</code></td>
+<td>No</td>
+<td>--</td>
+<td>OIDC token introspection URL</td>
+</tr>
+<tr>
+<td><code id="OIDC_REDIRECT_ALLOWED_HOSTS">OIDC_REDIRECT_ALLOWED_HOSTS</code></td>
+<td>No</td>
+<td><code>[]</code></td>
+<td>Allowed hosts for OIDC redirects</td>
+</tr>
+<tr>
+<td><code id="OIDC_AUTH_REQUEST_EXTRA_PARAMS">OIDC_AUTH_REQUEST_EXTRA_PARAMS</code></td>
+<td>No</td>
+<td><code>{}</code></td>
+<td>Extra parameters included in OIDC authentication requests, such as <code>{"acr_values": "eidas1"}</code></td>
+</tr>
+<tr>
+<td><code id="ALLOW_LOGOUT_GET_METHOD">ALLOW_LOGOUT_GET_METHOD</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Allow logout via HTTP GET. POST is more secure; disable if your provider supports POST logout.</td>
+</tr>
+<tr>
+<td><code id="LOGIN_REDIRECT_URL">LOGIN_REDIRECT_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Redirect after successful login</td>
+</tr>
+<tr>
+<td><code id="LOGIN_REDIRECT_URL_FAILURE">LOGIN_REDIRECT_URL_FAILURE</code></td>
+<td>No</td>
+<td>--</td>
+<td>Redirect after failed login</td>
+</tr>
+<tr>
+<td><code id="LOGOUT_REDIRECT_URL">LOGOUT_REDIRECT_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Redirect after logout</td>
+</tr>
+<tr>
+<td><code id="OIDC_USERINFO_FULLNAME_FIELDS">OIDC_USERINFO_FULLNAME_FIELDS</code></td>
+<td>No</td>
+<td><code>["given_name", "usual_name"]</code></td>
+<td>OIDC claims used to build the user's full name</td>
+</tr>
+<tr>
+<td><code id="OIDC_USERINFO_SHORTNAME_FIELD">OIDC_USERINFO_SHORTNAME_FIELD</code></td>
+<td>No</td>
+<td><code>given_name</code></td>
+<td>OIDC claim used for the user's short/display name</td>
+</tr>
+<tr>
+<td><code id="OIDC_USERINFO_ESSENTIAL_CLAIMS">OIDC_USERINFO_ESSENTIAL_CLAIMS</code></td>
+<td>No</td>
+<td><code>[]</code></td>
+<td>Claims that must be present in the userinfo response</td>
+</tr>
+<tr>
+<td><code id="OIDC_VERIFY_SSL">OIDC_VERIFY_SSL</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Verify SSL certificates when contacting the OIDC provider</td>
+</tr>
+<tr>
+<td><code id="OIDC_USE_NONCE">OIDC_USE_NONCE</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Use nonce to prevent replay attacks</td>
+</tr>
+<tr>
+<td><code id="OIDC_STORE_ID_TOKEN">OIDC_STORE_ID_TOKEN</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Store the ID token returned by the OIDC provider</td>
+</tr>
+<tr>
+<td><code id="OIDC_REDIRECT_FIELD_NAME">OIDC_REDIRECT_FIELD_NAME</code></td>
+<td>No</td>
+<td><code>returnTo</code></td>
+<td>Query parameter name used for redirect after login</td>
+</tr>
+<tr>
+<td><code id="OIDC_TIMEOUT">OIDC_TIMEOUT</code></td>
+<td>No</td>
+<td><code>5</code></td>
+<td>Timeout in seconds for HTTP requests to the OIDC provider</td>
+</tr>
+<tr>
+<td><code id="OIDC_PROXY">OIDC_PROXY</code></td>
+<td>No</td>
+<td>--</td>
+<td>Proxy URL used for requests to the OIDC provider</td>
+</tr>
+</tbody>
+</table>
+<h3 id="livekit">LiveKit<a class="headerlink" href="#livekit" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="LIVEKIT_API_KEY">LIVEKIT_API_KEY</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>LiveKit API key. Must match a key under <code>keys:</code> in <code>livekit-server.yaml</code>, or <code>livekit.keys</code> in <code>livekit-values.yaml</code> on Kubernetes</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_API_SECRET">LIVEKIT_API_SECRET</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>LiveKit API secret, the value of that key under <code>keys:</code>. 32+ characters: anyone holding it can forge tokens for your LiveKit server, so rotate it at once if it leaks</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_API_URL">LIVEKIT_API_URL</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td><strong>Public</strong> LiveKit URL, e.g. <code>https://livekit.example.com</code>. Browsers receive it and the backend calls it, so it cannot be the Docker-internal address.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_DEFAULT_VIDEO_CODEC">LIVEKIT_DEFAULT_VIDEO_CODEC</code></td>
+<td>No</td>
+<td><code>vp9</code></td>
+<td>Default video codec. One of <code>vp8</code>, <code>h264</code>, <code>vp9</code>, <code>av1</code>.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_DEFAULT_SOURCES">LIVEKIT_DEFAULT_SOURCES</code></td>
+<td>No</td>
+<td><code>["camera","microphone","screen_share","screen_share_audio"]</code></td>
+<td>Media sources participants can publish by default</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_FORCE_WSS_PROTOCOL">LIVEKIT_FORCE_WSS_PROTOCOL</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Force WSS protocol in the WebSocket URL returned to clients. Enable for Firefox before 124, and Chrome or Edge before 125, where HTTPS URLs in <code>WebSocket()</code> may fail.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_ENABLE_FIREFOX_PROXY_WORKAROUND">LIVEKIT_ENABLE_FIREFOX_PROXY_WORKAROUND</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>For Firefox behind proxies where the WebSocket fails to open: opens a throwaway WebSocket first.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_RECONNECT_BACKOFF_ENABLED">LIVEKIT_RECONNECT_BACKOFF_ENABLED</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>When the WebSocket drops, after a LiveKit node crash or a Redis outage for instance, every client loses it at once. With <code>True</code>, each client waits a random delay before every reconnection attempt so they do not all retry together. With <code>False</code>, clients use LiveKit's default reconnection policy.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_RECONNECT_BASE_DELAY_MS">LIVEKIT_RECONNECT_BASE_DELAY_MS</code></td>
+<td>No</td>
+<td><code>1000</code></td>
+<td>Longest wait before the first reconnection attempt, in milliseconds. It doubles after each failed attempt, up to <a href="#LIVEKIT_RECONNECT_MAX_DELAY_MS"><code>LIVEKIT_RECONNECT_MAX_DELAY_MS</code></a>, and each later wait falls between half that ceiling and the ceiling. The first attempt always starts within 5 seconds of the drop. Must be greater than 0.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_RECONNECT_MAX_DELAY_MS">LIVEKIT_RECONNECT_MAX_DELAY_MS</code></td>
+<td>No</td>
+<td><code>10000</code></td>
+<td>Longest wait between two reconnection attempts, in milliseconds. Must be greater than 0.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_RECONNECT_GIVE_UP_AFTER_MS">LIVEKIT_RECONNECT_GIVE_UP_AFTER_MS</code></td>
+<td>No</td>
+<td><code>180000</code></td>
+<td>How long a client keeps trying to reconnect, in milliseconds, before it shows a "connection lost" page. Not applied while its media still flows. Must be greater than 0.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_RECONNECT_BACKOFF_RESET_MS">LIVEKIT_RECONNECT_BACKOFF_RESET_MS</code></td>
+<td>No</td>
+<td><code>120000</code></td>
+<td>How long a connection must stay up, in milliseconds, for the next reconnection to start from the shortest wait again. A client dropping sooner resumes one step above where it stopped. With <code>0</code>, every reconnection starts from the shortest wait.</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_VERIFY_SSL">LIVEKIT_VERIFY_SSL</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Verify SSL certificate for LiveKit API calls</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_API_TIMEOUT_SECONDS">LIVEKIT_API_TIMEOUT_SECONDS</code></td>
+<td>No</td>
+<td><code>10</code></td>
+<td>Seconds the backend waits for a LiveKit API call, including its response, before giving up</td>
+</tr>
+<tr>
+<td><code id="LIVEKIT_WEBHOOK_EVENTS_FILTER_REGEX">LIVEKIT_WEBHOOK_EVENTS_FILTER_REGEX</code></td>
+<td>No</td>
+<td>--</td>
+<td>Regex to filter LiveKit webhook events by room name. Only matching events are processed.</td>
+</tr>
+<tr>
+<td><code id="AUTHENTICATED_PARTICIPANTS_CAN_EDIT_DISPLAY_NAME">AUTHENTICATED_PARTICIPANTS_CAN_EDIT_DISPLAY_NAME</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Allow authenticated participants to change their display name in a room</td>
+</tr>
+<tr>
+<td><code id="PARTICIPANT_FORBIDDEN_PERMISSION_FIELDS">PARTICIPANT_FORBIDDEN_PERMISSION_FIELDS</code></td>
+<td>No</td>
+<td><code>["hidden", "recorder", "agent"]</code></td>
+<td>LiveKit participant permission fields that can never be granted through the API</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rooms-and-waiting-room">Rooms and waiting room<a class="headerlink" href="#rooms-and-waiting-room" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="RESOURCE_DEFAULT_ACCESS_LEVEL">RESOURCE_DEFAULT_ACCESS_LEVEL</code></td>
+<td>No</td>
+<td><code>public</code></td>
+<td>Access level of a new room whose creator picked none under Settings → Rooms. Values: <code>public</code>, <code>trusted</code>, <code>restricted</code>, see <a href="../../user/features-controls/#access-levels">Room access levels</a>.</td>
+</tr>
+<tr>
+<td><code id="ENCRYPTION_ENABLED">ENCRYPTION_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Let a room's owners and administrators turn its end-to-end encryption on, with <code>encryption_mode</code> on <code>/api/v1.0/rooms/</code> or on the <a href="../external-api/#creating-and-updating-a-room">external API</a>, and let users have the rooms they create in the web app encrypted by default. With <code>False</code>, no default applies, and a room already encrypted stays so, still without recording, subtitles or dial-in. The web app does not encrypt meetings yet: leave it <code>False</code> until it does</td>
+</tr>
+<tr>
+<td><code id="ALLOW_UNREGISTERED_ROOMS">ALLOW_UNREGISTERED_ROOMS</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Let anyone join a meeting under a room code that matches no room. With <code>False</code>, an anonymous visitor gets a 404, and a signed-in one creates the room, see <a href="../../self-hosting/configuration/sso/#unauthenticated-access">Unauthenticated access</a></td>
+</tr>
+<tr>
+<td><code id="ALLOW_UNSECURE_USER_LISTING">ALLOW_UNSECURE_USER_LISTING</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Lets any signed-in user list users and search them by email, with <code>GET /api/v1.0/users/?q=</code>. When it is off, the list is empty</td>
+</tr>
+<tr>
+<td><code id="LOBBY_WAITING_TIMEOUT">LOBBY_WAITING_TIMEOUT</code></td>
+<td>No</td>
+<td><code>6</code></td>
+<td>Seconds a waiting request survives without a status poll; the waiting page's polling keeps it alive</td>
+</tr>
+<tr>
+<td><code id="LOBBY_DENIED_TIMEOUT">LOBBY_DENIED_TIMEOUT</code></td>
+<td>No</td>
+<td><code>5</code></td>
+<td>Seconds before a denied participant may re-request entry</td>
+</tr>
+<tr>
+<td><code id="LOBBY_ACCEPTED_TIMEOUT">LOBBY_ACCEPTED_TIMEOUT</code></td>
+<td>No</td>
+<td><code>21600</code></td>
+<td>Seconds an admitted participant has to join before the admission expires: 6 hours</td>
+</tr>
+<tr>
+<td><code id="ROOM_CREATION_THROTTLE_RATES">ROOM_CREATION_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>50/minute</code></td>
+<td>Rooms one signed-in user may create through <code>/api/v1.0/rooms/</code></td>
+</tr>
+<tr>
+<td><code id="ROOM_CREATION_DAILY_THROTTLE_RATES">ROOM_CREATION_DAILY_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>1000/day</code></td>
+<td>The same, over a day</td>
+</tr>
+<tr>
+<td><code id="REQUEST_ENTRY_THROTTLE_RATES">REQUEST_ENTRY_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>150/minute</code></td>
+<td>Rate limit for room entry requests</td>
+</tr>
+<tr>
+<td><code id="CREATION_CALLBACK_THROTTLE_RATES">CREATION_CALLBACK_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>600/minute</code></td>
+<td>Rate limit for creation callback requests</td>
+</tr>
+<tr>
+<td><code id="ROOM_CREATION_CALLBACK_CACHE_TIMEOUT">ROOM_CREATION_CALLBACK_CACHE_TIMEOUT</code></td>
+<td>No</td>
+<td><code>600</code></td>
+<td>Seconds to cache room creation callbacks, 10 minutes by default</td>
+</tr>
+</tbody>
+</table>
+<h3 id="room-purge">Room purge<a class="headerlink" href="#room-purge" title="Permanent link">&para;</a></h3>
+<p>The <code>purge_inactive_rooms</code> command deletes rooms for good once one of these is set. <a href="../../self-hosting/configuration/room-purge/">Room purge</a> covers scheduling it, what is kept and what a purge deletes.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="ROOM_INACTIVITY_DELETION_DAYS">ROOM_INACTIVITY_DELETION_DAYS</code></td>
+<td>No</td>
+<td>--</td>
+<td>Days without a start after which a room is purged. A room never started counts from its creation.</td>
+</tr>
+<tr>
+<td><code id="ROOM_DELETED_RETENTION_DAYS">ROOM_DELETED_RETENTION_DAYS</code></td>
+<td>No</td>
+<td>--</td>
+<td>Days a room deleted by its owner is kept before it is purged</td>
+</tr>
+</tbody>
+</table>
+<h3 id="email">Email<a class="headerlink" href="#email" title="Permanent link">&para;</a></h3>
+<p>Room invitations and recording download links need it, see <a href="../../self-hosting/configuration/email/">Email (SMTP)</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="DJANGO_EMAIL_HOST">DJANGO_EMAIL_HOST</code></td>
+<td>For email</td>
+<td>--</td>
+<td>SMTP server hostname</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_PORT">DJANGO_EMAIL_PORT</code></td>
+<td>For email</td>
+<td>--</td>
+<td>SMTP port</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_HOST_USER">DJANGO_EMAIL_HOST_USER</code></td>
+<td>No</td>
+<td>--</td>
+<td>SMTP username</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_HOST_PASSWORD">DJANGO_EMAIL_HOST_PASSWORD</code></td>
+<td>No</td>
+<td>--</td>
+<td>SMTP password</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_USE_TLS">DJANGO_EMAIL_USE_TLS</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Enable STARTTLS</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_USE_SSL">DJANGO_EMAIL_USE_SSL</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Enable SSL. Set either this or <a href="#DJANGO_EMAIL_USE_TLS"><code>DJANGO_EMAIL_USE_TLS</code></a>, never both</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_TIMEOUT">DJANGO_EMAIL_TIMEOUT</code></td>
+<td>No</td>
+<td><code>30</code></td>
+<td>Seconds to wait for the SMTP server before giving up</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_FROM">DJANGO_EMAIL_FROM</code></td>
+<td>No</td>
+<td><code>from@example.com</code></td>
+<td>From address for outgoing emails. The default is a placeholder: override it in production so recipients and SPF and DKIM checks see your real domain.</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_APP_BASE_URL">DJANGO_EMAIL_APP_BASE_URL</code></td>
+<td>For invitations</td>
+<td>--</td>
+<td>Base URL of the Meet frontend, used in email links. If it is unset, invitation links read <code>None/&lt;room code&gt;</code>.</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_BRAND_NAME">DJANGO_EMAIL_BRAND_NAME</code></td>
+<td>No</td>
+<td>--</td>
+<td>Brand name in email templates</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_LOGO_IMG">DJANGO_EMAIL_LOGO_IMG</code></td>
+<td>No</td>
+<td>--</td>
+<td>Logo URL for email templates</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_SUPPORT_EMAIL">DJANGO_EMAIL_SUPPORT_EMAIL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Support contact address shown in email templates</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_DOMAIN">DJANGO_EMAIL_DOMAIN</code></td>
+<td>For invitations</td>
+<td>--</td>
+<td>Domain shown in email templates</td>
+</tr>
+<tr>
+<td><code id="DJANGO_EMAIL_BACKEND">DJANGO_EMAIL_BACKEND</code></td>
+<td>No</td>
+<td><code>django.core.mail.backends.smtp.EmailBackend</code></td>
+<td>Django email backend class</td>
+</tr>
+</tbody>
+</table>
+<h3 id="object-storage-s3">Object storage (S3)<a class="headerlink" href="#object-storage-s3" title="Permanent link">&para;</a></h3>
+<p>Any S3-compatible storage works. Required for recording and custom virtual backgrounds.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="AWS_S3_ENDPOINT_URL">AWS_S3_ENDPOINT_URL</code></td>
+<td>For recording</td>
+<td>--</td>
+<td>S3-compatible endpoint URL, with its scheme, e.g. <code>http://garage:9000</code></td>
+</tr>
+<tr>
+<td><code id="AWS_S3_ACCESS_KEY_ID">AWS_S3_ACCESS_KEY_ID</code></td>
+<td>For recording</td>
+<td>--</td>
+<td>S3 access key</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_SECRET_ACCESS_KEY">AWS_S3_SECRET_ACCESS_KEY</code></td>
+<td>For recording</td>
+<td>--</td>
+<td>S3 secret key</td>
+</tr>
+<tr>
+<td><code id="AWS_STORAGE_BUCKET_NAME">AWS_STORAGE_BUCKET_NAME</code></td>
+<td>No</td>
+<td><code>meet-media-storage</code></td>
+<td>S3 bucket for media files</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_REGION_NAME">AWS_S3_REGION_NAME</code></td>
+<td>No</td>
+<td>--</td>
+<td>S3 region. Most S3-compatible stores require one: <code>garage</code> for the Garage example, or your provider's region.</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_SIGNATURE_VERSION">AWS_S3_SIGNATURE_VERSION</code></td>
+<td>No</td>
+<td><code>s3v4</code></td>
+<td>S3 request signature version</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_UPLOAD_POLICY_EXPIRATION">AWS_S3_UPLOAD_POLICY_EXPIRATION</code></td>
+<td>No</td>
+<td><code>60</code></td>
+<td>Seconds a signed upload URL stays valid</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_DOMAIN_REPLACE">AWS_S3_DOMAIN_REPLACE</code></td>
+<td>No</td>
+<td>--</td>
+<td>Replace the storage domain in generated URLs, to serve media through a CDN or a reverse-proxy path instead of the raw S3 endpoint</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recording">Recording<a class="headerlink" href="#recording" title="Permanent link">&para;</a></h3>
+<p>See <a href="../../self-hosting/configuration/recording/">Recording</a> for setup, and <a href="../../self-hosting/configuration/recording/#configuring-recording-encoding">Configuring recording encoding</a> for what the <code>RECORDING_ENCODING_*</code> values become in LiveKit Egress.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="RECORDING_ENABLE">RECORDING_ENABLE</code></td>
+<td>For recording</td>
+<td><code>False</code></td>
+<td>Enable recording functionality. Must be <code>True</code> to show the record button in meetings.</td>
+</tr>
+<tr>
+<td><code id="RECORDING_DOWNLOAD_BASE_URL">RECORDING_DOWNLOAD_BASE_URL</code></td>
+<td>For recording</td>
+<td>--</td>
+<td>Base URL for recording download notification links. <strong>Must include the <code>/recording</code> path</strong>: <code>https://meet.example.com/recording</code>, see <a href="../troubleshooting/#recording-download-link-shows-verify-your-meeting-code">Troubleshooting</a>.</td>
+</tr>
+<tr>
+<td><code id="RECORDING_AUTHENTICATED_PARTICIPANTS_ENABLED">RECORDING_AUTHENTICATED_PARTICIPANTS_ENABLED</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Let any signed-in participant connected to a <code>public</code> or <code>trusted</code> room start and stop its recordings. <code>False</code> keeps that to the room's administrators and owners.</td>
+</tr>
+<tr>
+<td><code id="RECORDING_EXPIRATION_DAYS">RECORDING_EXPIRATION_DAYS</code></td>
+<td>No</td>
+<td>--</td>
+<td>Days after which Meet shows a recording as expired, in its page and email. Meet deletes no file: set a bucket lifecycle rule with the same delay. If it is unset, recordings never expire</td>
+</tr>
+<tr>
+<td><code id="RECORDING_MAX_DURATION">RECORDING_MAX_DURATION</code></td>
+<td>No</td>
+<td>--</td>
+<td>Recording limit in milliseconds, shown to users. Meet does not enforce it: set the same limit in LiveKit Egress. Unset means no limit</td>
+</tr>
+<tr>
+<td><code id="RECORDING_OUTPUT_FOLDER">RECORDING_OUTPUT_FOLDER</code></td>
+<td>No</td>
+<td><code>recordings</code></td>
+<td>Folder/prefix used in S3 storage for recording files</td>
+</tr>
+<tr>
+<td><code id="MEDIA_AUTH_ORIGINAL_URL_HEADER">MEDIA_AUTH_ORIGINAL_URL_HEADER</code></td>
+<td>No</td>
+<td><code>HTTP_X_ORIGINAL_URL</code></td>
+<td>Request header the reverse proxy uses to pass the original download URL to the backend's media-auth check. Traefik's ForwardAuth sends <code>X-Forwarded-Uri</code>: set <code>HTTP_X_FORWARDED_URI</code>.</td>
+</tr>
+<tr>
+<td><code id="START_RECORDING_THROTTLE_RATES">START_RECORDING_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>10/minute</code></td>
+<td>Recordings one user may start</td>
+</tr>
+<tr>
+<td><code id="START_RECORDING_DAILY_THROTTLE_RATES">START_RECORDING_DAILY_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>100/day</code></td>
+<td>The same, over a day</td>
+</tr>
+<tr>
+<td><code id="RECORDING_ENCODING_DEFAULT_RESOLUTION">RECORDING_ENCODING_DEFAULT_RESOLUTION</code></td>
+<td>No</td>
+<td><code>720p</code></td>
+<td>Resolution used when a screen recording request names none; a key of <a href="#RECORDING_ENCODING_AVAILABLE_RESOLUTIONS"><code>RECORDING_ENCODING_AVAILABLE_RESOLUTIONS</code></a>. When this or the default profile is empty, LiveKit's built-in H264_720P_30 preset applies instead, and the backend warns at start.</td>
+</tr>
+<tr>
+<td><code id="RECORDING_ENCODING_DEFAULT_PROFILE">RECORDING_ENCODING_DEFAULT_PROFILE</code></td>
+<td>No</td>
+<td><code>full</code></td>
+<td>Frame rate and bitrate used when a screen recording request names no profile; a key of <a href="#RECORDING_ENCODING_AVAILABLE_PROFILES"><code>RECORDING_ENCODING_AVAILABLE_PROFILES</code></a></td>
+</tr>
+<tr>
+<td><code id="RECORDING_CUSTOM_ENCODING_ENABLED">RECORDING_CUSTOM_ENCODING_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Let the start-recording request pick a resolution and profile from the available ones. With <code>False</code>, a request that names one gets 400.</td>
+</tr>
+<tr>
+<td><code id="RECORDING_ENCODING_AVAILABLE_RESOLUTIONS">RECORDING_ENCODING_AVAILABLE_RESOLUTIONS</code></td>
+<td>No</td>
+<td><code>540p</code>, <code>720p</code>, <code>1080p</code></td>
+<td>Resolutions by name, as a one-line dict: <code>{"540p": {"width": 960, "height": 540}, "720p": {"width": 1280, "height": 720}, "1080p": {"width": 1920, "height": 1080}}</code></td>
+</tr>
+<tr>
+<td><code id="RECORDING_ENCODING_AVAILABLE_PROFILES">RECORDING_ENCODING_AVAILABLE_PROFILES</code></td>
+<td>No</td>
+<td><code>talking_heads</code>, <code>text</code>, <code>mixed</code>, <code>full</code></td>
+<td>Profiles by name, each a frame rate and a video bitrate in kbps for every resolution, as a one-line dict. The built-in values are in <a href="../../self-hosting/configuration/recording/#configuring-recording-encoding">Configuring recording encoding</a>. The backend refuses to start unless each profile has a bitrate for exactly the resolutions of <a href="#RECORDING_ENCODING_AVAILABLE_RESOLUTIONS"><code>RECORDING_ENCODING_AVAILABLE_RESOLUTIONS</code></a>.</td>
+</tr>
+<tr>
+<td><code id="RECORDING_ENCODING_AUDIO_BITRATE_KBPS">RECORDING_ENCODING_AUDIO_BITRATE_KBPS</code></td>
+<td>No</td>
+<td><code>128</code></td>
+<td>AAC audio bitrate in kbps</td>
+</tr>
+<tr>
+<td><code id="RECORDING_ENCODING_KEY_FRAME_INTERVAL_S">RECORDING_ENCODING_KEY_FRAME_INTERVAL_S</code></td>
+<td>No</td>
+<td><code>0.0</code></td>
+<td>Key frame interval in seconds. <code>0.0</code> leaves it to LiveKit Egress.</td>
+</tr>
+<tr>
+<td><code id="SCREEN_RECORDING_BASE_URL">SCREEN_RECORDING_BASE_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td><strong>Deprecated.</strong> Use <a href="#RECORDING_DOWNLOAD_BASE_URL"><code>RECORDING_DOWNLOAD_BASE_URL</code></a> instead. Still accepted but logs a warning.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="transcription">Transcription<a class="headerlink" href="#transcription" title="Permanent link">&para;</a></h3>
+<p>The backend's connection to the <a href="#summary-service">summary service</a>. See <a href="../../self-hosting/configuration/transcription/">AI Transcription</a> for setup.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="SUMMARY_SERVICE_VERSION">SUMMARY_SERVICE_VERSION</code></td>
+<td>For transcription</td>
+<td><code>1</code></td>
+<td><strong>Must be set to <code>2</code></strong> when using transcription. Version <code>1</code> is deprecated and logs a warning at startup.</td>
+</tr>
+<tr>
+<td><code id="SUMMARY_SERVICE_ENDPOINT">SUMMARY_SERVICE_ENDPOINT</code></td>
+<td>For transcription</td>
+<td>--</td>
+<td>URL of the summary service API endpoint. <strong>Must use v2 API</strong>: <code>http://app-summary:8000/api/v2/async-jobs/transcribe</code></td>
+</tr>
+<tr>
+<td><code id="SUMMARY_SERVICE_API_TOKEN">SUMMARY_SERVICE_API_TOKEN</code></td>
+<td>For transcription</td>
+<td>--</td>
+<td>API token for authenticating with the summary service. Must match the <code>api_key</code> of the corresponding tenant in the summary service's <a href="#AUTHORIZED_TENANTS"><code>AUTHORIZED_TENANTS</code></a>.</td>
+</tr>
+<tr>
+<td><code id="SUMMARY_SERVICE_WEBHOOK_API_TOKEN">SUMMARY_SERVICE_WEBHOOK_API_TOKEN</code></td>
+<td>For transcription</td>
+<td>--</td>
+<td>Token the backend requires on incoming result callbacks from the summary service. Must match the tenant's <code>webhook_api_key</code> in <a href="#AUTHORIZED_TENANTS"><code>AUTHORIZED_TENANTS</code></a>.</td>
+</tr>
+<tr>
+<td><code id="SUMMARY_SERVICE_CLOUD_STORAGE_SIGNED_URL_EXPIRY_SECONDS">SUMMARY_SERVICE_CLOUD_STORAGE_SIGNED_URL_EXPIRY_SECONDS</code></td>
+<td>No</td>
+<td><code>86400</code></td>
+<td>Expiration of the pre-signed URL given to the summary service to fetch the recording: 24 hours</td>
+</tr>
+<tr>
+<td><code id="TRANSCRIPTION_SATISFACTION_FORM_BASE_URL">TRANSCRIPTION_SATISFACTION_FORM_BASE_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Base URL for an optional post-transcription satisfaction survey link</td>
+</tr>
+</tbody>
+</table>
+<h3 id="metadata-collector">Metadata collector<a class="headerlink" href="#metadata-collector" title="Permanent link">&para;</a></h3>
+<p>These variables are the backend side of the <a href="../../overview/how-meet-works/#transcription-and-summary">metadata collector</a>. The agent itself is configured under <a href="#metadata-collector-agent">Metadata collector agent</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="METADATA_COLLECTOR_ENABLED">METADATA_COLLECTOR_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Enable the metadata collector agent</td>
+</tr>
+<tr>
+<td><code id="METADATA_COLLECTOR_AGENT_NAME">METADATA_COLLECTOR_AGENT_NAME</code></td>
+<td>No</td>
+<td><code>metadata-collector</code></td>
+<td>LiveKit agent name dispatched to rooms</td>
+</tr>
+<tr>
+<td><code id="METADATA_COLLECTOR_OUTPUT_FOLDER">METADATA_COLLECTOR_OUTPUT_FOLDER</code></td>
+<td>No</td>
+<td><code>metadata</code></td>
+<td>Folder/prefix the backend reads collected metadata from. Must match the agent's <a href="#AWS_S3_OUTPUT_FOLDER"><code>AWS_S3_OUTPUT_FOLDER</code></a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="subtitles">Subtitles<a class="headerlink" href="#subtitles" title="Permanent link">&para;</a></h3>
+<p>Real-time captions, provided by the <a href="#subtitles-agent">subtitles agent</a>. See <a href="../../self-hosting/configuration/subtitles/">Real-time Subtitles</a> for setup.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="ROOM_SUBTITLE_ENABLED">ROOM_SUBTITLE_ENABLED</code></td>
+<td>For subtitles</td>
+<td><code>False</code></td>
+<td>Enable real-time subtitles</td>
+</tr>
+<tr>
+<td><code id="ROOM_SUBTITLE_AGENT_NAME">ROOM_SUBTITLE_AGENT_NAME</code></td>
+<td>No</td>
+<td><code>multi-user-transcriber</code></td>
+<td>LiveKit agent dispatched to provide subtitles. Must match the agent's <a href="#TRANSCRIBER_AGENT_NAME"><code>TRANSCRIBER_AGENT_NAME</code></a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="telephony">Telephony<a class="headerlink" href="#telephony" title="Permanent link">&para;</a></h3>
+<p>These variables only set how Meet shows the phone number and handles PINs. Dial-in also needs a running <a href="../../overview/how-meet-works/#agents-and-phone-calls">LiveKit SIP</a> service and a SIP trunk.</p>
+<p><a href="../../self-hosting/configuration/telephony/#prerequisites">Telephony</a> lists the providers and covers the full setup.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="ROOM_TELEPHONY_ENABLED">ROOM_TELEPHONY_ENABLED</code></td>
+<td>For telephony</td>
+<td><code>False</code></td>
+<td>Enable SIP telephony integration. Shows the dial-in phone number in the meeting room info panel.</td>
+</tr>
+<tr>
+<td><code id="ROOM_TELEPHONY_PHONE_NUMBER">ROOM_TELEPHONY_PHONE_NUMBER</code></td>
+<td>For telephony</td>
+<td>--</td>
+<td>Dial-in phone number displayed in the meeting room info panel.</td>
+</tr>
+<tr>
+<td><code id="ROOM_TELEPHONY_DEFAULT_COUNTRY">ROOM_TELEPHONY_DEFAULT_COUNTRY</code></td>
+<td>No</td>
+<td><code>US</code></td>
+<td>Default country code for phone number display formatting.</td>
+</tr>
+<tr>
+<td><code id="ROOM_TELEPHONY_PIN_LENGTH">ROOM_TELEPHONY_PIN_LENGTH</code></td>
+<td>No</td>
+<td><code>10</code></td>
+<td>Length of the PIN code for telephony dial-in</td>
+</tr>
+<tr>
+<td><code id="ROOM_TELEPHONY_PIN_MAX_RETRIES">ROOM_TELEPHONY_PIN_MAX_RETRIES</code></td>
+<td>No</td>
+<td><code>5</code></td>
+<td>Attempts at drawing a PIN no other room uses, when a room is created. After that many, the room gets no PIN.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="roomkit-meeting-room-sip-devices">Roomkit (meeting-room SIP devices)<a class="headerlink" href="#roomkit-meeting-room-sip-devices" title="Permanent link">&para;</a></h3>
+<p>Lets dedicated meeting-room hardware join a room via SIP before any WebRTC participant has connected.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="ROOMKIT_ENABLED">ROOMKIT_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Enable the roomkit integration</td>
+</tr>
+<tr>
+<td><code id="ROOMKIT_SERVER_TO_SERVER_API_TOKEN">ROOMKIT_SERVER_TO_SERVER_API_TOKEN</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Token allowing LiveKit's SIP module to call roomkit endpoints on behalf of a dialing-in device</td>
+</tr>
+<tr>
+<td><code id="ROOMKIT_JOIN_THROTTLE_RATES">ROOMKIT_JOIN_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>300/minute</code></td>
+<td>Rate limit for roomkit join requests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="frontend">Frontend<a class="headerlink" href="#frontend" title="Permanent link">&para;</a></h3>
+<p>Backend settings served to the browser via <code>GET /api/v1.0/config/</code>, read at runtime.</p>
+<p>The published image calls the API on its own origin, so the frontend and the backend must answer on the same domain; <code>VITE_API_BASE_URL</code> is a development setting.</p>
+<p>The app title is set at build time, see <a href="../../self-hosting/configuration/theming/#build-time-theming">Build-time theming</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="FRONTEND_CUSTOM_CSS_URL">FRONTEND_CUSTOM_CSS_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>URL, or path on the Meet domain, of a CSS file loaded at runtime, e.g. <code>/custom.css</code>. It overrides the CSS variables for colors, fonts and spacing without rebuilding the image.</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_IS_SILENT_LOGIN_ENABLED">FRONTEND_IS_SILENT_LOGIN_ENABLED</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Enable silent OIDC authentication. Requires your provider to support <code>prompt=none</code>.</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_EXTERNAL_HOME_URL">FRONTEND_EXTERNAL_HOME_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Custom URL for the home button</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_DOCUMENTATION_URL">FRONTEND_DOCUMENTATION_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>URL for a "Documentation" link/menu item in the UI</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_TECHNICAL_DOCUMENTATION_URL">FRONTEND_TECHNICAL_DOCUMENTATION_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Page giving the network requirements, for a participant's IT department. The connection test links to it after a warning, and so does the French government footer. If it is unset, neither shows the link.</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_TRANSCRIPTION_DESTINATION">FRONTEND_TRANSCRIPTION_DESTINATION</code></td>
+<td>No</td>
+<td>--</td>
+<td>Label or link shown to users for where transcripts are delivered, such as your LaSuite Docs instance</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_IDLE_DISCONNECT_WARNING_DELAY">FRONTEND_IDLE_DISCONNECT_WARNING_DELAY</code></td>
+<td>No</td>
+<td>--</td>
+<td>Milliseconds a participant alone in the room waits before the idle-disconnect warning. Unset disables it</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_MAX_PARTICIPANTS_FOR_SOUND">FRONTEND_MAX_PARTICIPANTS_FOR_SOUND</code></td>
+<td>No</td>
+<td><code>5</code></td>
+<td>From this participant count up, join/leave sounds are muted</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_AUTO_MUTE_ON_JOIN_THRESHOLD">FRONTEND_AUTO_MUTE_ON_JOIN_THRESHOLD</code></td>
+<td>No</td>
+<td><code>50</code></td>
+<td>Above this participant count, new participants join muted by default</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_USE_PROCONNECT_BUTTON">FRONTEND_USE_PROCONNECT_BUTTON</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Show the ProConnect login button, for French government instances</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_USE_FRENCH_GOV_FOOTER">FRONTEND_USE_FRENCH_GOV_FOOTER</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Show French government footer</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_ANALYTICS">FRONTEND_ANALYTICS</code></td>
+<td>No</td>
+<td><code>{}</code></td>
+<td>Analytics configuration exposed to the frontend: the backend or provider, and its keys</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_SUPPORT">FRONTEND_SUPPORT</code></td>
+<td>No</td>
+<td><code>{}</code></td>
+<td>Support settings for the frontend: <code>widget_script_url</code>, <code>widget_api_url</code> and <code>widget_channel</code> of the LaSuite support form, whose button shows only when all three are set, and the <code>help_article_recording</code>, <code>help_article_transcript</code> and <code>help_article_more_tools</code> links</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_FEEDBACK">FRONTEND_FEEDBACK</code></td>
+<td>No</td>
+<td><code>{}</code></td>
+<td>Feedback form configuration exposed to the frontend</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_MANIFEST_LINK">FRONTEND_MANIFEST_LINK</code></td>
+<td>No</td>
+<td>--</td>
+<td>URL of the home page's <strong>Learn more about</strong> link, followed by the app name; unset, the link is hidden</td>
+</tr>
+<tr>
+<td><code id="FRONTEND_SILENCE_LIVEKIT_DEBUG">FRONTEND_SILENCE_LIVEKIT_DEBUG</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Suppress LiveKit debug logs</td>
+</tr>
+</tbody>
+</table>
+<p>To replace the logo or the landing page images at runtime, mount your own files over them, as <a href="../../self-hosting/configuration/theming/#custom-assets-logo-images">Theming: Custom assets</a> shows.</p>
+<h3 id="custom-backgrounds">Custom backgrounds<a class="headerlink" href="#custom-backgrounds" title="Permanent link">&para;</a></h3>
+<p>Lets participants upload their own virtual background images, the only kind of upload Meet has.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="FILE_UPLOAD_ENABLED">FILE_UPLOAD_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Enable custom background image uploads: by default 10 per user, 2 MB each, JPEG or PNG only.</td>
+</tr>
+<tr>
+<td><code id="FILE_UPLOAD_APPLY_RESTRICTIONS">FILE_UPLOAD_APPLY_RESTRICTIONS</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Enforce the size/count/extension limits in <a href="#FILE_UPLOAD_RESTRICTIONS"><code>FILE_UPLOAD_RESTRICTIONS</code></a>. Disable only for trusted, controlled deployments.</td>
+</tr>
+<tr>
+<td><code id="FILE_UPLOAD_RESTRICTIONS">FILE_UPLOAD_RESTRICTIONS</code></td>
+<td>No</td>
+<td><code>{"background_image": {"max_size": 2097152, "max_count_by_user": 10, "allowed_extensions": [".jpeg", ".jpg", ".png"], "allowed_mimetypes": ["image/jpeg", "image/png"]}}</code></td>
+<td>Per-category upload limits, as a JSON dict.</td>
+</tr>
+<tr>
+<td><code id="MEDIA_BASE_URL">MEDIA_BASE_URL</code></td>
+<td>No</td>
+<td><code>""</code></td>
+<td>Prefix put in front of <code>/media/</code> in the URLs of uploaded files, for serving them from another host</td>
+</tr>
+<tr>
+<td><code id="FILE_UPLOAD_PATH">FILE_UPLOAD_PATH</code></td>
+<td>No</td>
+<td><code>files</code></td>
+<td>Folder/prefix used in object storage for uploaded files</td>
+</tr>
+<tr>
+<td><code id="FILE_UPLOAD_TMP_PATH">FILE_UPLOAD_TMP_PATH</code></td>
+<td>No</td>
+<td><code>tmp/files</code></td>
+<td>Temporary folder/prefix used while a file is being uploaded</td>
+</tr>
+<tr>
+<td><code id="FILE_PURGE_GRACE_DAYS">FILE_PURGE_GRACE_DAYS</code></td>
+<td>No</td>
+<td><code>7</code></td>
+<td>Days a soft-deleted file is kept before <code>purge_deleted_files</code> deletes it for good. The Helm chart runs that command nightly; with Docker Compose, schedule it yourself</td>
+</tr>
+</tbody>
+</table>
+<h3 id="connection-test">Connection test<a class="headerlink" href="#connection-test" title="Permanent link">&para;</a></h3>
+<p>Lets participants check their connection to LiveKit before a meeting.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="CONNECTION_TEST_ENABLED">CONNECTION_TEST_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Enable the connection test feature</td>
+</tr>
+<tr>
+<td><code id="CONNECTION_TEST_TOKEN_TTL_SECONDS">CONNECTION_TEST_TOKEN_TTL_SECONDS</code></td>
+<td>No</td>
+<td><code>300</code></td>
+<td>Validity of the connection-test LiveKit token, in seconds</td>
+</tr>
+<tr>
+<td><code id="CONNECTION_TEST_ROOM_EXTRA_AGE_SECONDS">CONNECTION_TEST_ROOM_EXTRA_AGE_SECONDS</code></td>
+<td>No</td>
+<td><code>10</code></td>
+<td>Extra time added on top of the token TTL before the cleanup worker deletes a leftover test room. Requires <a href="#CELERY_ENABLED"><code>CELERY_ENABLED=True</code></a>.</td>
+</tr>
+<tr>
+<td><code id="CONNECTION_TEST_ROOM_PREFIX">CONNECTION_TEST_ROOM_PREFIX</code></td>
+<td>No</td>
+<td><code>connection-test</code></td>
+<td>Prefix used to name ephemeral connection-test rooms</td>
+</tr>
+<tr>
+<td><code id="CONNECTION_TEST_THROTTLE_RATES">CONNECTION_TEST_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>30/minute</code></td>
+<td>Rate limit for starting connection tests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="external-api-applications">External API (applications)<a class="headerlink" href="#external-api-applications" title="Permanent link">&para;</a></h3>
+<p>Lets external applications authenticate against Meet on behalf of users with application JWTs. See <a href="../external-api/#application-token">External API: Application token</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="EXTERNAL_API_ENABLED">EXTERNAL_API_ENABLED</code></td>
+<td>For the external API</td>
+<td><code>False</code></td>
+<td>Mounts the <code>/external-api/v1.0/</code> router. Without it, every path under it returns 404, regardless of the other settings.</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_ENABLED">APPLICATION_ENABLED</code></td>
+<td>For application tokens</td>
+<td><code>False</code></td>
+<td>Enables the token endpoint. Without it, the token endpoint answers 404 even with <a href="#EXTERNAL_API_ENABLED"><code>EXTERNAL_API_ENABLED=True</code></a>.</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_JWT_SECRET_KEY">APPLICATION_JWT_SECRET_KEY</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Secret key used to sign application JWTs</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_JWT_EXPIRATION_SECONDS">APPLICATION_JWT_EXPIRATION_SECONDS</code></td>
+<td>No</td>
+<td><code>3600</code></td>
+<td>Application JWT lifetime</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_ALLOW_USER_CREATION">APPLICATION_ALLOW_USER_CREATION</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Let an application create a user from an email alone. It works only with <a href="#OIDC_FALLBACK_TO_EMAIL_FOR_IDENTIFICATION"><code>OIDC_FALLBACK_TO_EMAIL_FOR_IDENTIFICATION</code></a> on and <a href="#OIDC_USER_SUB_FIELD_IMMUTABLE"><code>OIDC_USER_SUB_FIELD_IMMUTABLE</code></a> off, so the user's OIDC <code>sub</code> can be set at their first sign-in.</td>
+</tr>
+<tr>
+<td><code id="EXTERNAL_API_DEFAULT_ACCESS_LEVEL">EXTERNAL_API_DEFAULT_ACCESS_LEVEL</code></td>
+<td>No</td>
+<td><code>trusted</code></td>
+<td>Default access level for rooms created through the external API</td>
+</tr>
+<tr>
+<td><code id="EXTERNAL_API_ALLOW_PUBLIC_ACCESS">EXTERNAL_API_ALLOW_PUBLIC_ACCESS</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Allow the external API to create rooms with, or switch them to, <code>access_level=public</code>. Existing public rooms stay listable and editable either way. Ignored when <a href="#EXTERNAL_API_DEFAULT_ACCESS_LEVEL"><code>EXTERNAL_API_DEFAULT_ACCESS_LEVEL=public</code></a>.</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_CLIENT_SECRET_LENGTH">APPLICATION_CLIENT_SECRET_LENGTH</code></td>
+<td>No</td>
+<td><code>50</code></td>
+<td>Length of generated application client secrets. The backend warns at start below 43, the length that gives 256 bits of randomness.</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_BASE_URL">APPLICATION_BASE_URL</code></td>
+<td>No</td>
+<td>--</td>
+<td>Meet's frontend URL. When set, external-API room responses include <code>url: &lt;base&gt;/&lt;slug&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="user-access-tokens">User access tokens<a class="headerlink" href="#user-access-tokens" title="Permanent link">&para;</a></h3>
+<p>These settings control the transit code that signs a user in to Meet inside another application's iframe, see <a href="../external-api/#signing-a-user-in-to-an-iframe">External API: Signing a user in to an iframe</a>.</p>
+<p>It needs the <a href="#external-api-applications">External API (applications)</a> switched on, and an application holding the <code>users:session</code> scope.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="USER_ACCESS_TOKEN_ENABLED">USER_ACCESS_TOKEN_ENABLED</code></td>
+<td>For embedding</td>
+<td><code>False</code></td>
+<td>Enable the transit code and the token exchange. When it is off, both endpoints return 404.</td>
+</tr>
+<tr>
+<td><code id="USER_ACCESS_TOKEN_SECRET_KEY">USER_ACCESS_TOKEN_SECRET_KEY</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Secret key used to sign user access tokens. With the feature on and no key, the core API answers 500.</td>
+</tr>
+<tr>
+<td><code id="USER_ACCESS_TOKEN_TTL">USER_ACCESS_TOKEN_TTL</code></td>
+<td>No</td>
+<td><code>7200</code></td>
+<td>User access token lifetime, in seconds</td>
+</tr>
+<tr>
+<td><code id="TRANSIT_CODE_TTL">TRANSIT_CODE_TTL</code></td>
+<td>No</td>
+<td><code>60</code></td>
+<td>Seconds a transit code stays valid. It needs to last only through the redirect and the exchange.</td>
+</tr>
+<tr>
+<td><code id="EXCHANGE_ACCESS_TOKEN_THROTTLE_RATES">EXCHANGE_ACCESS_TOKEN_THROTTLE_RATES</code></td>
+<td>No</td>
+<td><code>30/minute</code></td>
+<td>Rate limit for transit code exchanges, per client address</td>
+</tr>
+</tbody>
+</table>
+<h3 id="external-api-oidc-resource-server">External API (user's OIDC token)<a class="headerlink" href="#external-api-oidc-resource-server" title="Permanent link">&para;</a></h3>
+<p>Lets an application call the external API with the access token its user got from your <a href="https://openid.net/developers/how-connect-works/">OIDC</a> provider, separate from the browser login. What the mode needs is in <a href="../external-api/#users-oidc-token">External API: User's OIDC token</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="OIDC_RS_CLIENT_SECRET">OIDC_RS_CLIENT_SECRET</code></td>
+<td>If used</td>
+<td>--</td>
+<td>Client secret for the resource server</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_CLIENT_ID">OIDC_RS_CLIENT_ID</code></td>
+<td>No</td>
+<td><code>meet</code></td>
+<td>Meet's client at the provider, used to call the introspection endpoint</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_SCOPES">OIDC_RS_SCOPES</code></td>
+<td>No</td>
+<td><code>["lasuite_meet"]</code></td>
+<td>A token must carry at least one of these scopes</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_SCOPES_PREFIX">OIDC_RS_SCOPES_PREFIX</code></td>
+<td>No</td>
+<td>--</td>
+<td>Set it, to <code>lasuite_meet</code> for one, when your IdP issues namespaced scopes like <code>lasuite_meet:rooms:list</code>: the prefix is stripped from each scope before matching.</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_AUDIENCE_CLAIM">OIDC_RS_AUDIENCE_CLAIM</code></td>
+<td>No</td>
+<td><code>client_id</code></td>
+<td>Token claim used to identify the audience/client</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_PRIVATE_KEY_STR">OIDC_RS_PRIVATE_KEY_STR</code></td>
+<td>No</td>
+<td>--</td>
+<td>Private key, as a PEM string, whose public part Meet publishes at <code>/jwks</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="external-api-menshen-token-exchange">External API (Menshen token exchange)<a class="headerlink" href="#external-api-menshen-token-exchange" title="Permanent link">&para;</a></h3>
+<p>These settings connect Meet to the <a href="../external-api/#menshen-token-exchange">Menshen token exchange</a>, through which another LaSuite service calls the external API.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="MENSHEN_ENABLED">MENSHEN_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Accept tokens issued by Menshen</td>
+</tr>
+<tr>
+<td><code id="MENSHEN_SERVER_URL">MENSHEN_SERVER_URL</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Menshen's URL</td>
+</tr>
+<tr>
+<td><code id="MENSHEN_CLIENT_ID">MENSHEN_CLIENT_ID</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Meet's client at Menshen, used to check tokens</td>
+</tr>
+<tr>
+<td><code id="MENSHEN_CLIENT_SECRET">MENSHEN_CLIENT_SECRET</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Secret of that client</td>
+</tr>
+</tbody>
+</table>
+<h3 id="add-ons">Add-ons<a class="headerlink" href="#add-ons" title="Permanent link">&para;</a></h3>
+<p>Backend support for add-ins embedded in other applications, the Outlook add-in for one. See <a href="../external-api-addons/">External API: add-ons</a>.</p>
+<p>Add-ons also need <a href="#EXTERNAL_API_ENABLED"><code>EXTERNAL_API_ENABLED=True</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="ADDONS_ENABLED">ADDONS_ENABLED</code></td>
+<td>For add-ons</td>
+<td><code>False</code></td>
+<td>Enable add-on support</td>
+</tr>
+<tr>
+<td><code id="ADDONS_TOKEN_SECRET_KEY">ADDONS_TOKEN_SECRET_KEY</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Secret key used to sign add-on tokens</td>
+</tr>
+<tr>
+<td><code id="ADDONS_CSRF_SECRET">ADDONS_CSRF_SECRET</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Secret used to protect add-on session CSRF tokens</td>
+</tr>
+<tr>
+<td><code id="ADDONS_TOKEN_SCOPE">ADDONS_TOKEN_SCOPE</code></td>
+<td>No</td>
+<td><code>rooms:create</code></td>
+<td>Scope granted to add-on tokens</td>
+</tr>
+<tr>
+<td><code id="ADDONS_TOKEN_TTL">ADDONS_TOKEN_TTL</code></td>
+<td>No</td>
+<td><code>7200</code></td>
+<td>Add-on token lifetime, in seconds</td>
+</tr>
+<tr>
+<td><code id="ADDONS_SESSION_TTL">ADDONS_SESSION_TTL</code></td>
+<td>No</td>
+<td><code>3600</code></td>
+<td>Add-on session lifetime, in seconds</td>
+</tr>
+<tr>
+<td><code id="ADDONS_TRANSIT_TOKEN_TTL">ADDONS_TRANSIT_TOKEN_TTL</code></td>
+<td>No</td>
+<td><code>120</code></td>
+<td>Seconds the transit token of the add-on sign-in stays valid</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cors">CORS<a class="headerlink" href="#cors" title="Permanent link">&para;</a></h3>
+<p>Standard <code>django-cors-headers</code> settings. They govern JavaScript on another domain calling the API with <code>fetch</code>.</p>
+<p>Showing Meet in an iframe depends on <code>X-Frame-Options</code> and CSP <code>frame-ancestors</code> instead.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="DJANGO_CORS_ALLOWED_ORIGINS">DJANGO_CORS_ALLOWED_ORIGINS</code></td>
+<td>No</td>
+<td><code>[]</code></td>
+<td>Origins allowed to make cross-origin requests, such as <code>["https://app.example.com"]</code></td>
+</tr>
+<tr>
+<td><code id="DJANGO_CORS_ALLOWED_ORIGIN_REGEXES">DJANGO_CORS_ALLOWED_ORIGIN_REGEXES</code></td>
+<td>No</td>
+<td><code>[]</code></td>
+<td>Regex patterns matching allowed origins</td>
+</tr>
+<tr>
+<td><code id="DJANGO_CORS_ALLOW_ALL_ORIGINS">DJANGO_CORS_ALLOW_ALL_ORIGINS</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Allow all origins. <strong>Do not enable in production</strong>: use <a href="#DJANGO_CORS_ALLOWED_ORIGINS"><code>DJANGO_CORS_ALLOWED_ORIGINS</code></a> instead.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logging-and-monitoring">Logging and monitoring<a class="headerlink" href="#logging-and-monitoring" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="DJANGO_SENTRY_DSN">DJANGO_SENTRY_DSN</code></td>
+<td>No</td>
+<td>--</td>
+<td>Sentry DSN for error tracking. Sentry's <code>environment</code> tag comes from <a href="#DJANGO_CONFIGURATION"><code>DJANGO_CONFIGURATION</code></a>, such as <code>production</code> or <code>demo</code>; no separate variable sets it.</td>
+</tr>
+<tr>
+<td><code id="SENTRY_TRACES_SAMPLE_RATE">SENTRY_TRACES_SAMPLE_RATE</code></td>
+<td>No</td>
+<td><code>0.0</code></td>
+<td>Fraction of transactions sampled for Sentry performance tracing, from <code>0.0</code> to <code>1.0</code></td>
+</tr>
+<tr>
+<td><code id="LOGGING_LEVEL_LOGGERS_ROOT">LOGGING_LEVEL_LOGGERS_ROOT</code></td>
+<td>No</td>
+<td><code>INFO</code></td>
+<td>Log level of the root logger</td>
+</tr>
+<tr>
+<td><code id="LOGGING_LEVEL_LOGGERS_APP">LOGGING_LEVEL_LOGGERS_APP</code></td>
+<td>No</td>
+<td><code>INFO</code></td>
+<td>Log level of the backend's <code>core</code> loggers</td>
+</tr>
+<tr>
+<td><code id="LOGGING_LEVEL_REQUEST_SUMMARY">LOGGING_LEVEL_REQUEST_SUMMARY</code></td>
+<td>No</td>
+<td><code>WARNING</code></td>
+<td>Log level of the per-request summary logger</td>
+</tr>
+<tr>
+<td><code id="LOGGING_LEVEL_DOCKERFLOW">LOGGING_LEVEL_DOCKERFLOW</code></td>
+<td>No</td>
+<td><code>WARNING</code></td>
+<td>Log level of the health checks behind <code>/__heartbeat__</code></td>
+</tr>
+<tr>
+<td><code id="LOGGING_SILENCED_401_PATHS">LOGGING_SILENCED_401_PATHS</code></td>
+<td>No</td>
+<td><code>["/api/v1.0/users/me/"]</code></td>
+<td>Paths whose 401 responses are not logged</td>
+</tr>
+</tbody>
+</table>
+<h3 id="audit-logging">Audit logging<a class="headerlink" href="#audit-logging" title="Permanent link">&para;</a></h3>
+<p>The backend writes a JSON event to <a href="#AUDIT_LOG_STREAM"><code>AUDIT_LOG_STREAM</code></a> for each:</p>
+<ul>
+<li>sign-in;</li>
+<li>room action;</li>
+<li>recording action;</li>
+<li>Django admin change.</li>
+</ul>
+<p><a href="../../self-hosting/configuration/audit-logging/">Audit logging</a> describes what an event holds. Each event's client address follows <a href="#NUM_PROXIES"><code>NUM_PROXIES</code></a>, under <a href="#core">Core</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="AUDIT_LOG_STREAM">AUDIT_LOG_STREAM</code></td>
+<td>No</td>
+<td><code>ext://sys.stdout</code></td>
+<td>Where events are written. The default is the backend's standard output, beside its other logs.</td>
+</tr>
+<tr>
+<td><code id="AUDIT_LOG_LEVEL">AUDIT_LOG_LEVEL</code></td>
+<td>No</td>
+<td><code>INFO</code></td>
+<td>Log level of the <code>audit</code> logger</td>
+</tr>
+<tr>
+<td><code id="AUDIT_LOG_SERVICE_NAME">AUDIT_LOG_SERVICE_NAME</code></td>
+<td>No</td>
+<td><code>meet</code></td>
+<td><code>service.name</code> of each event, and the dataset <code>&lt;name&gt;.audit</code>, lower-cased, with each <code>-</code> turned into <code>_</code></td>
+</tr>
+<tr>
+<td><code id="AUDIT_LOG_DATA_STREAM_NAMESPACE">AUDIT_LOG_DATA_STREAM_NAMESPACE</code></td>
+<td>No</td>
+<td><code>default</code></td>
+<td>Namespace of the data stream events are routed to, <code>logs-&lt;service name&gt;.audit-&lt;namespace&gt;</code>. The backend refuses to start when it contains <code>-</code>.</td>
+</tr>
+<tr>
+<td><code id="AUDIT_LOG_PERSONAL_DATA">AUDIT_LOG_PERSONAL_DATA</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Add personal data to audit events: the email address and full name of the accounts involved, and the email an application asked a token for.</td>
+</tr>
+<tr>
+<td><code id="REQUEST_ID_TRUST_HEADER">REQUEST_ID_TRUST_HEADER</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Reuse the proxy's request id, so the proxy, Gunicorn and audit events share it. Turn it on only when your proxy overwrites that header; otherwise a client can choose the id. When it is off, the backend generates the id.</td>
+</tr>
+<tr>
+<td><code id="DOCKERFLOW_REQUEST_ID_HEADER_NAME">DOCKERFLOW_REQUEST_ID_HEADER_NAME</code></td>
+<td>No</td>
+<td><code>X-Request-ID</code></td>
+<td>Header carrying the request id. Read from requests only when <a href="#REQUEST_ID_TRUST_HEADER"><code>REQUEST_ID_TRUST_HEADER</code></a> is on, and always sent back on responses.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analytics-and-marketing">Analytics and marketing<a class="headerlink" href="#analytics-and-marketing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="ANALYTICS_BACKEND">ANALYTICS_BACKEND</code></td>
+<td>No</td>
+<td>--</td>
+<td>Dotted path to an analytics backend class, such as a PostHog backend. Unset disables analytics.</td>
+</tr>
+<tr>
+<td><code id="ANALYTICS_BACKEND_SETTINGS">ANALYTICS_BACKEND_SETTINGS</code></td>
+<td>No</td>
+<td><code>{}</code></td>
+<td>Configuration dict passed to the analytics backend, such as its API key and host</td>
+</tr>
+<tr>
+<td><code id="SIGNUP_NEW_USER_TO_MARKETING_EMAIL">SIGNUP_NEW_USER_TO_MARKETING_EMAIL</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Add each new user to a marketing mailing list on their first sign-in. The contact is sent from a Celery task.</td>
+</tr>
+<tr>
+<td><code id="LASUITE_MARKETING_BACKEND">LASUITE_MARKETING_BACKEND</code></td>
+<td>No</td>
+<td><code>lasuite.marketing.backends.dummy.DummyBackend</code></td>
+<td>Dotted path to the marketing backend. The default sends nothing; <code>lasuite.marketing.backends.brevo.BrevoBackend</code> sends to Brevo.</td>
+</tr>
+<tr>
+<td><code id="LASUITE_MARKETING_PARAMETERS">LASUITE_MARKETING_PARAMETERS</code></td>
+<td>No</td>
+<td><code>{}</code></td>
+<td>Settings passed to the backend, as a one-line dict. Brevo takes <code>api_key</code>, <code>api_contact_list_ids</code> and, optionally, <code>api_contact_attributes</code>: <code>{"api_key": "&lt;key&gt;", "api_contact_list_ids": [3]}</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="advanced">Advanced<a class="headerlink" href="#advanced" title="Permanent link">&para;</a></h3>
+<p>Rarely changed: internal names, token claims and lengths. None is required.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Feature</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="DJANGO_DATA_DIR">DJANGO_DATA_DIR</code></td>
+<td><a href="#core">Core</a></td>
+<td><code>/data</code></td>
+<td>Directory holding local media and static files</td>
+</tr>
+<tr>
+<td><code id="DJANGO_STORAGES_STATICFILES_BACKEND">DJANGO_STORAGES_STATICFILES_BACKEND</code></td>
+<td><a href="#core">Core</a></td>
+<td><code>whitenoise.storage.CompressedManifestStaticFilesStorage</code></td>
+<td>Django storage class for static files</td>
+</tr>
+<tr>
+<td><code id="DJANGO_SILENCED_SYSTEM_CHECKS">DJANGO_SILENCED_SYSTEM_CHECKS</code></td>
+<td><a href="#core">Core</a></td>
+<td><code>[]</code></td>
+<td>Django system check IDs to silence</td>
+</tr>
+<tr>
+<td><code id="DJANGO_SPECTACULAR_SETTINGS_ENABLE_DJANGO_DEPLOY_CHECK">DJANGO_SPECTACULAR_SETTINGS_ENABLE_DJANGO_DEPLOY_CHECK</code></td>
+<td><a href="#core">Core</a></td>
+<td><code>False</code></td>
+<td>Run Django's deploy checks while generating the API schema</td>
+</tr>
+<tr>
+<td><code id="CELERY_TASK_ALWAYS_EAGER">CELERY_TASK_ALWAYS_EAGER</code></td>
+<td><a href="#redis-celery-and-presence">Celery</a></td>
+<td><code>False</code></td>
+<td>Run Celery tasks in-process instead of on a worker, for local development without one. Do not enable in production.</td>
+</tr>
+<tr>
+<td><code id="PRESENCE_KEY_PREFIX">PRESENCE_KEY_PREFIX</code></td>
+<td><a href="#redis-celery-and-presence">Presence</a></td>
+<td><code>room_presence</code></td>
+<td>Redis key prefix for presence state</td>
+</tr>
+<tr>
+<td><code id="LOBBY_KEY_PREFIX">LOBBY_KEY_PREFIX</code></td>
+<td><a href="#rooms-and-waiting-room">Waiting room</a></td>
+<td><code>room_lobby</code></td>
+<td>Redis key prefix for lobby state</td>
+</tr>
+<tr>
+<td><code id="LOBBY_NOTIFICATION_TYPE">LOBBY_NOTIFICATION_TYPE</code></td>
+<td><a href="#rooms-and-waiting-room">Waiting room</a></td>
+<td><code>participantWaiting</code></td>
+<td>LiveKit data channel notification type sent to the room when someone is waiting</td>
+</tr>
+<tr>
+<td><code id="RECORDING_WORKER_CLASSES">RECORDING_WORKER_CLASSES</code></td>
+<td><a href="#recording">Recording</a></td>
+<td>--</td>
+<td>Worker class per recording mode. Default: <code>screen_recording</code> → <code>core.recording.worker.services.VideoCompositeEgressService</code>, <code>transcript</code> → <code>core.recording.worker.services.AudioCompositeEgressService</code>; each value is a full Python path. Change it only for custom egress workers.</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_JWT_ALG">APPLICATION_JWT_ALG</code></td>
+<td><a href="#external-api-applications">External API</a></td>
+<td><code>HS256</code></td>
+<td>Application JWT signing algorithm</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_JWT_ISSUER">APPLICATION_JWT_ISSUER</code></td>
+<td><a href="#external-api-applications">External API</a></td>
+<td><code>lasuite-meet</code></td>
+<td><code>iss</code> claim for application JWTs</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_JWT_AUDIENCE">APPLICATION_JWT_AUDIENCE</code></td>
+<td><a href="#external-api-applications">External API</a></td>
+<td>--</td>
+<td><code>aud</code> claim for application JWTs</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_JWT_TOKEN_TYPE">APPLICATION_JWT_TOKEN_TYPE</code></td>
+<td><a href="#external-api-applications">External API</a></td>
+<td><code>Bearer</code></td>
+<td>Token type advertised for application JWTs</td>
+</tr>
+<tr>
+<td><code id="APPLICATION_CLIENT_ID_LENGTH">APPLICATION_CLIENT_ID_LENGTH</code></td>
+<td><a href="#external-api-applications">External API</a></td>
+<td><code>40</code></td>
+<td>Length of generated application client IDs</td>
+</tr>
+<tr>
+<td><code id="USER_ACCESS_TOKEN_AUDIENCE">USER_ACCESS_TOKEN_AUDIENCE</code></td>
+<td><a href="#user-access-tokens">User access tokens</a></td>
+<td>--</td>
+<td><code>aud</code> claim for user access tokens</td>
+</tr>
+<tr>
+<td><code id="USER_ACCESS_TOKEN_ISSUER">USER_ACCESS_TOKEN_ISSUER</code></td>
+<td><a href="#user-access-tokens">User access tokens</a></td>
+<td><code>lasuite-meet</code></td>
+<td><code>iss</code> claim for user access tokens</td>
+</tr>
+<tr>
+<td><code id="USER_ACCESS_TOKEN_ALG">USER_ACCESS_TOKEN_ALG</code></td>
+<td><a href="#user-access-tokens">User access tokens</a></td>
+<td><code>HS256</code></td>
+<td>User access token signing algorithm</td>
+</tr>
+<tr>
+<td><code id="USER_ACCESS_TOKEN_TYPE">USER_ACCESS_TOKEN_TYPE</code></td>
+<td><a href="#user-access-tokens">User access tokens</a></td>
+<td><code>Bearer</code></td>
+<td>Token type advertised for user access tokens, and the scheme of the <code>Authorization</code> header that carries them</td>
+</tr>
+<tr>
+<td><code id="USER_ACCESS_TOKEN_TYPE_CLAIM">USER_ACCESS_TOKEN_TYPE_CLAIM</code></td>
+<td><a href="#user-access-tokens">User access tokens</a></td>
+<td><code>user_token</code></td>
+<td><code>token_type</code> claim every user access token must carry</td>
+</tr>
+<tr>
+<td><code id="TRANSIT_CODE_NBYTES">TRANSIT_CODE_NBYTES</code></td>
+<td><a href="#user-access-tokens">User access tokens</a></td>
+<td><code>48</code></td>
+<td>Random bytes in a transit code. 48 bytes make a 64-character code.</td>
+</tr>
+<tr>
+<td><code id="TRANSIT_CODE_CACHE_PREFIX">TRANSIT_CODE_CACHE_PREFIX</code></td>
+<td><a href="#user-access-tokens">User access tokens</a></td>
+<td><code>transit-code</code></td>
+<td>Redis key prefix for transit codes</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_SIGNING_ALGO">OIDC_RS_SIGNING_ALGO</code></td>
+<td><a href="#external-api-oidc-resource-server">User's OIDC token</a></td>
+<td><code>ES256</code></td>
+<td>Read by the shared library for signed introspection responses. Meet reads introspection as plain JSON, so it has no effect today</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_ENCRYPTION_ALGO">OIDC_RS_ENCRYPTION_ALGO</code></td>
+<td><a href="#external-api-oidc-resource-server">User's OIDC token</a></td>
+<td><code>RSA-OAEP</code></td>
+<td>Algorithm advertised as <code>alg</code> for the key published at <code>/jwks</code>; would also decrypt encrypted introspection responses, which Meet does not request</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_ENCRYPTION_ENCODING">OIDC_RS_ENCRYPTION_ENCODING</code></td>
+<td><a href="#external-api-oidc-resource-server">User's OIDC token</a></td>
+<td><code>A256GCM</code></td>
+<td>For encrypted introspection responses, which Meet does not request; no effect today</td>
+</tr>
+<tr>
+<td><code id="OIDC_RS_ENCRYPTION_KEY_TYPE">OIDC_RS_ENCRYPTION_KEY_TYPE</code></td>
+<td><a href="#external-api-oidc-resource-server">User's OIDC token</a></td>
+<td><code>RSA</code></td>
+<td>Key type used to read <a href="#OIDC_RS_PRIVATE_KEY_STR"><code>OIDC_RS_PRIVATE_KEY_STR</code></a> for <code>/jwks</code></td>
+</tr>
+<tr>
+<td><code id="ADDONS_TOKEN_AUDIENCE">ADDONS_TOKEN_AUDIENCE</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>addons</code></td>
+<td><code>aud</code> claim for add-on tokens</td>
+</tr>
+<tr>
+<td><code id="ADDONS_TOKEN_ISSUER">ADDONS_TOKEN_ISSUER</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>lasuite-meet</code></td>
+<td><code>iss</code> claim for add-on tokens</td>
+</tr>
+<tr>
+<td><code id="ADDONS_TOKEN_ALG">ADDONS_TOKEN_ALG</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>HS256</code></td>
+<td>Add-on token signing algorithm</td>
+</tr>
+<tr>
+<td><code id="ADDONS_TOKEN_TYPE">ADDONS_TOKEN_TYPE</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>Bearer</code></td>
+<td>Token type advertised for add-on tokens</td>
+</tr>
+<tr>
+<td><code id="ADDONS_RANDOM_TOKEN_BYTE_LENGTH">ADDONS_RANDOM_TOKEN_BYTE_LENGTH</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>60</code></td>
+<td>Byte length of generated random add-on tokens</td>
+</tr>
+<tr>
+<td><code id="ADDONS_SESSION_ID_COOKIE">ADDONS_SESSION_ID_COOKIE</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>addonsSid</code></td>
+<td>Cookie name for the add-on session ID</td>
+</tr>
+<tr>
+<td><code id="ADDONS_PENDING_SESSION_KEY">ADDONS_PENDING_SESSION_KEY</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>addons_sid</code></td>
+<td>Cache key prefix for pending add-on sessions</td>
+</tr>
+<tr>
+<td><code id="ADDONS_CACHE_PREFIX_SESSION">ADDONS_CACHE_PREFIX_SESSION</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>sid</code></td>
+<td>Redis key prefix for add-on sessions</td>
+</tr>
+<tr>
+<td><code id="ADDONS_CACHE_PREFIX_TRANSIT">ADDONS_CACHE_PREFIX_TRANSIT</code></td>
+<td><a href="#add-ons">Add-ons</a></td>
+<td><code>transit</code></td>
+<td>Redis key prefix for add-on transit tokens</td>
+</tr>
+</tbody>
+</table>
+<h2 id="summary-service">Summary service<a class="headerlink" href="#summary-service" title="Permanent link">&para;</a></h2>
+<p>Runs transcription and summaries. See <a href="../../self-hosting/configuration/transcription/">AI Transcription</a> for setup.</p>
+<p>Every variable marked <strong>Yes</strong> must be set for the service to start, even with summaries turned off.</p>
+<h3 id="tenants">Tenants<a class="headerlink" href="#tenants" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="AUTHORIZED_TENANTS">AUTHORIZED_TENANTS</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>JSON array, one entry per Meet backend allowed to submit tasks and receive results, as in <a href="../../self-hosting/configuration/transcription/#step-1-summary-service-environment">Step 1: Summary service environment</a>. Keep <code>allowed_push_to_docs</code> true even with the Docs push off: Meet always sends its Docs settings, and the service answers 400 to a tenant without it.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AWS_S3_ENDPOINT_URL</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>S3-compatible endpoint, with or without a scheme. <a href="#AWS_S3_SECURE_ACCESS"><code>AWS_S3_SECURE_ACCESS</code></a> picks the scheme, whatever the URL says.</td>
+</tr>
+<tr>
+<td><code>AWS_S3_ACCESS_KEY_ID</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>S3 access key</td>
+</tr>
+<tr>
+<td><code>AWS_S3_SECRET_ACCESS_KEY</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>S3 secret key</td>
+</tr>
+<tr>
+<td><code>AWS_STORAGE_BUCKET_NAME</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>S3 bucket name</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_SECURE_ACCESS">AWS_S3_SECURE_ACCESS</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Use HTTPS for S3 requests. Set to <code>False</code> for an endpoint served over plain HTTP.</td>
+</tr>
+<tr>
+<td><code>AWS_S3_REGION_NAME</code></td>
+<td>No</td>
+<td>--</td>
+<td>S3 region</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_REQUEST_CHECKSUM_CALCULATION">AWS_S3_REQUEST_CHECKSUM_CALCULATION</code></td>
+<td>No</td>
+<td>--</td>
+<td>When uploads carry a checksum: <code>when_supported</code> or <code>when_required</code>. If it is unset, the AWS SDK's own default applies.</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_RESPONSE_CHECKSUM_VALIDATION">AWS_S3_RESPONSE_CHECKSUM_VALIDATION</code></td>
+<td>No</td>
+<td>--</td>
+<td>When downloads have their checksum checked: <code>when_supported</code> or <code>when_required</code>. If it is unset, the AWS SDK's own default applies.</td>
+</tr>
+<tr>
+<td><code id="AWS_TRANSCRIPT_PATH">AWS_TRANSCRIPT_PATH</code></td>
+<td>No</td>
+<td><code>transcripts</code></td>
+<td>Folder/prefix used in object storage for transcript files</td>
+</tr>
+<tr>
+<td><code id="AWS_SUMMARY_PATH">AWS_SUMMARY_PATH</code></td>
+<td>No</td>
+<td><code>summaries</code></td>
+<td>Folder/prefix used in object storage for summary files</td>
+</tr>
+</tbody>
+</table>
+<h3 id="speech-to-text-whisperx">Speech-to-text (WhisperX)<a class="headerlink" href="#speech-to-text-whisperx" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="WHISPERX_API_KEY">WHISPERX_API_KEY</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>API key for the WhisperX / OpenAI-compatible API</td>
+</tr>
+<tr>
+<td><code id="WHISPERX_BASE_URL">WHISPERX_BASE_URL</code></td>
+<td>No</td>
+<td><code>https://api.openai.com/v1</code></td>
+<td>Base URL of the speech-to-text API. For <a href="https://github.com/suitenumerique/meet-whisperx">meet-whisperx</a>, end it in <code>/v1</code>, e.g. <code>http://whisperx:8000/v1</code>. See <a href="../../self-hosting/configuration/transcription/#requirements">AI Transcription</a> for what the API must return.</td>
+</tr>
+<tr>
+<td><code id="WHISPERX_ASR_MODEL">WHISPERX_ASR_MODEL</code></td>
+<td>No</td>
+<td><code>whisper-1</code></td>
+<td>ASR model name. Use <code>whisper-1</code> for the OpenAI Whisper API, or a WhisperX model like <code>large-v3</code> for a self-hosted instance.</td>
+</tr>
+<tr>
+<td><code id="WHISPERX_RESPONSE_FORMAT">WHISPERX_RESPONSE_FORMAT</code></td>
+<td>No</td>
+<td><code>diarized_json</code></td>
+<td><code>response_format</code> sent to the speech-to-text API. Set <code>verbose_json</code> for an OpenAI-compatible API that rejects <code>diarized_json</code>.</td>
+</tr>
+<tr>
+<td><code id="WHISPERX_DEFAULT_LANGUAGE">WHISPERX_DEFAULT_LANGUAGE</code></td>
+<td>No</td>
+<td>--</td>
+<td>ISO 639-1 language code, such as <code>fr</code> or <code>en</code>. When set, skips automatic language detection.</td>
+</tr>
+<tr>
+<td><code id="WHISPERX_ALLOWED_LANGUAGES">WHISPERX_ALLOWED_LANGUAGES</code></td>
+<td>No</td>
+<td><code>{"en","fr","de","nl"}</code></td>
+<td>Set of accepted ISO 639-1 language codes. Requests with other codes are rejected.</td>
+</tr>
+<tr>
+<td><code id="WHISPERX_CONNECT_TIMEOUT">WHISPERX_CONNECT_TIMEOUT</code></td>
+<td>No</td>
+<td><code>60</code></td>
+<td>Seconds to wait for the connection to the speech-to-text API.</td>
+</tr>
+<tr>
+<td><code id="WHISPERX_READ_TIMEOUT">WHISPERX_READ_TIMEOUT</code></td>
+<td>No</td>
+<td><code>600</code></td>
+<td>Seconds to wait for the answer of the speech-to-text API, which only comes once the whole recording is transcribed. Raise it when the API runs on CPU, where a recording can take about as long to transcribe as it lasts.</td>
+</tr>
+<tr>
+<td><code>RECORDING_MAX_DURATION</code></td>
+<td>No</td>
+<td>--</td>
+<td>Maximum recording duration in <strong>seconds</strong>; longer recordings are not transcribed. Separate from the backend's own <code>RECORDING_MAX_DURATION</code>, which is in milliseconds.</td>
+</tr>
+<tr>
+<td><code id="HALLUCINATION_PATTERNS">HALLUCINATION_PATTERNS</code></td>
+<td>No</td>
+<td><code>["Vap'n'Roll Thierry"]</code></td>
+<td>Transcript substrings treated as known WhisperX hallucinations and filtered out</td>
+</tr>
+<tr>
+<td><code id="IS_RESOLVE_SPEAKER_IDENTITIES_ENABLED">IS_RESOLVE_SPEAKER_IDENTITIES_ENABLED</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Put participant names on the <code>SPEAKER_00</code>-style speakers WhisperX finds, from the metadata collector's record of who spoke when</td>
+</tr>
+<tr>
+<td><code id="RESOLVE_SPEAKER_IDENTITIES_DEFAULT_OVERLAP_THRESHOLD">RESOLVE_SPEAKER_IDENTITIES_DEFAULT_OVERLAP_THRESHOLD</code></td>
+<td>No</td>
+<td><code>0.5</code></td>
+<td>Minimum overlap ratio required to attribute a speaker segment to a participant</td>
+</tr>
+<tr>
+<td><code id="RESOLVE_SPEAKER_IDENTITIES_ENABLE_SPLIT_ON_WORDS">RESOLVE_SPEAKER_IDENTITIES_ENABLE_SPLIT_ON_WORDS</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Split segments on word boundaries when resolving overlapping speakers</td>
+</tr>
+<tr>
+<td><code id="RESOLVE_SPEAKER_IDENTITIES_MAX_WORD_DURATION">RESOLVE_SPEAKER_IDENTITIES_MAX_WORD_DURATION</code></td>
+<td>No</td>
+<td><code>1</code></td>
+<td>Maximum plausible word duration, in seconds, used as a sanity bound during resolution</td>
+</tr>
+</tbody>
+</table>
+<h3 id="summaries-llm">Summaries (LLM)<a class="headerlink" href="#summaries-llm" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="LLM_BASE_URL">LLM_BASE_URL</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>OpenAI-compatible LLM API endpoint</td>
+</tr>
+<tr>
+<td><code id="LLM_API_KEY">LLM_API_KEY</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>LLM API key</td>
+</tr>
+<tr>
+<td><code id="LLM_MODEL">LLM_MODEL</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>LLM model identifier, such as <code>gpt-4o</code></td>
+</tr>
+<tr>
+<td><code id="IS_SUMMARY_ENABLED">IS_SUMMARY_ENABLED</code></td>
+<td>No</td>
+<td><code>True</code></td>
+<td>Write a summary in addition to the transcript. <code>False</code> produces transcripts only.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lasuite-docs">LaSuite Docs<a class="headerlink" href="#lasuite-docs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="IS_LASUITE_DOCS_INTEGRATION_ENABLED">IS_LASUITE_DOCS_INTEGRATION_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Push completed transcripts to a <a href="https://github.com/suitenumerique/docs">LaSuite Docs</a> instance, for tenants with <code>allowed_push_to_docs</code></td>
+</tr>
+<tr>
+<td><code id="LASUITE_DOCS_BASE_URL">LASUITE_DOCS_BASE_URL</code></td>
+<td>If enabled</td>
+<td><code>https://example.com</code></td>
+<td>Base URL of the LaSuite Docs instance</td>
+</tr>
+<tr>
+<td><code id="LASUITE_DOCS_SERVER_TO_SERVER_API_KEY">LASUITE_DOCS_SERVER_TO_SERVER_API_KEY</code></td>
+<td>If enabled</td>
+<td><code>NO_API_KEY</code></td>
+<td>Server-to-server API key for authenticating with LaSuite Docs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="queues-and-webhooks">Queues and webhooks<a class="headerlink" href="#queues-and-webhooks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CELERY_BROKER_URL</code></td>
+<td>No</td>
+<td><code>redis://redis/0</code></td>
+<td>Celery broker URL</td>
+</tr>
+<tr>
+<td><code id="CELERY_RESULT_BACKEND">CELERY_RESULT_BACKEND</code></td>
+<td>No</td>
+<td><code>redis://redis/0</code></td>
+<td>Celery result backend URL</td>
+</tr>
+<tr>
+<td><code id="CELERY_MAX_RETRIES">CELERY_MAX_RETRIES</code></td>
+<td>No</td>
+<td><code>1</code></td>
+<td>Maximum retries for a failed Celery task</td>
+</tr>
+<tr>
+<td><code id="FILE_DOWNLOAD_RETRYABLE_STATUS_LIST">FILE_DOWNLOAD_RETRYABLE_STATUS_LIST</code></td>
+<td>No</td>
+<td><code>[408, 429, 500, 502, 503, 504]</code></td>
+<td>HTTP status codes for which a failed file download is retried, up to <code>CELERY_MAX_RETRIES</code> times. Timeouts and interrupted transfers are always retried; any other status fails the task immediately</td>
+</tr>
+<tr>
+<td><code id="TRANSCRIBE_QUEUE_V2">TRANSCRIBE_QUEUE_V2</code></td>
+<td>No</td>
+<td><code>transcribe-queue-v2</code></td>
+<td>Celery queue name for transcription tasks</td>
+</tr>
+<tr>
+<td><code id="SUMMARIZE_QUEUE_V2">SUMMARIZE_QUEUE_V2</code></td>
+<td>No</td>
+<td><code>summarize-queue-v2</code></td>
+<td>Celery queue name for summarization tasks</td>
+</tr>
+<tr>
+<td><code id="CALL_WEBHOOK_QUEUE_V2">CALL_WEBHOOK_QUEUE_V2</code></td>
+<td>No</td>
+<td><code>call-webhook-queue-v2</code></td>
+<td>Celery queue name for result-callback tasks</td>
+</tr>
+<tr>
+<td><code id="WEBHOOK_MAX_RETRIES">WEBHOOK_MAX_RETRIES</code></td>
+<td>No</td>
+<td><code>2</code></td>
+<td>Maximum retries for a failed result callback to the backend</td>
+</tr>
+<tr>
+<td><code id="WEBHOOK_STATUS_FORCELIST">WEBHOOK_STATUS_FORCELIST</code></td>
+<td>No</td>
+<td><code>[502, 503, 504]</code></td>
+<td>HTTP status codes that trigger a retry</td>
+</tr>
+<tr>
+<td><code id="WEBHOOK_BACKOFF_FACTOR">WEBHOOK_BACKOFF_FACTOR</code></td>
+<td>No</td>
+<td><code>0.1</code></td>
+<td>Exponential backoff factor between retries</td>
+</tr>
+<tr>
+<td><code id="TASK_TRACKER_REDIS_URL">TASK_TRACKER_REDIS_URL</code></td>
+<td>No</td>
+<td><code>redis://redis/0</code></td>
+<td>Redis URL used to track task progress/state</td>
+</tr>
+<tr>
+<td><code id="TASK_TRACKER_PREFIX">TASK_TRACKER_PREFIX</code></td>
+<td>No</td>
+<td><code>task_metadata:</code></td>
+<td>Redis key prefix for task tracker entries</td>
+</tr>
+</tbody>
+</table>
+<h3 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="SENTRY_IS_ENABLED">SENTRY_IS_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Send errors to Sentry</td>
+</tr>
+<tr>
+<td><code id="SENTRY_DSN">SENTRY_DSN</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Sentry DSN</td>
+</tr>
+<tr>
+<td><code>SENTRY_TRACES_SAMPLE_RATE</code></td>
+<td>No</td>
+<td><code>0.1</code></td>
+<td>Fraction of requests and tasks sampled for Sentry performance tracing, from <code>0.0</code> to <code>1.0</code></td>
+</tr>
+<tr>
+<td><code id="POSTHOG_ENABLED">POSTHOG_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Send transcription and summary events to PostHog</td>
+</tr>
+<tr>
+<td><code id="POSTHOG_API_KEY">POSTHOG_API_KEY</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>PostHog project API key</td>
+</tr>
+<tr>
+<td><code id="POSTHOG_API_HOST">POSTHOG_API_HOST</code></td>
+<td>No</td>
+<td><code>https://eu.i.posthog.com</code></td>
+<td>PostHog host</td>
+</tr>
+<tr>
+<td><code id="LANGFUSE_ENABLED">LANGFUSE_ENABLED</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Trace LLM calls in Langfuse</td>
+</tr>
+<tr>
+<td><code id="LANGFUSE_HOST">LANGFUSE_HOST</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Langfuse host</td>
+</tr>
+<tr>
+<td><code id="LANGFUSE_PUBLIC_KEY">LANGFUSE_PUBLIC_KEY</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Langfuse public key</td>
+</tr>
+<tr>
+<td><code id="LANGFUSE_SECRET_KEY">LANGFUSE_SECRET_KEY</code></td>
+<td>If enabled</td>
+<td>--</td>
+<td>Langfuse secret key</td>
+</tr>
+<tr>
+<td><code id="LANGFUSE_ENVIRONMENT">LANGFUSE_ENVIRONMENT</code></td>
+<td>No</td>
+<td><code>development</code></td>
+<td>Environment name reported to Langfuse</td>
+</tr>
+</tbody>
+</table>
+<h2 id="agents">Agents<a class="headerlink" href="#agents" title="Permanent link">&para;</a></h2>
+<p>The LiveKit agents run as their own containers. Both read these:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="LIVEKIT_URL">LIVEKIT_URL</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>LiveKit server WebSocket URL</td>
+</tr>
+<tr>
+<td><code>LIVEKIT_API_KEY</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>LiveKit API key</td>
+</tr>
+<tr>
+<td><code>LIVEKIT_API_SECRET</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>LiveKit API secret</td>
+</tr>
+<tr>
+<td><code>SENTRY_DSN</code></td>
+<td>No</td>
+<td>--</td>
+<td>Sentry DSN. If it is unset, errors are not sent.</td>
+</tr>
+<tr>
+<td><code id="SENTRY_ENVIRONMENT">SENTRY_ENVIRONMENT</code></td>
+<td>No</td>
+<td>--</td>
+<td>Environment name reported to Sentry</td>
+</tr>
+</tbody>
+</table>
+<h3 id="subtitles-agent">Subtitles agent<a class="headerlink" href="#subtitles-agent" title="Permanent link">&para;</a></h3>
+<p>Provides real-time subtitles. See <a href="../../self-hosting/configuration/subtitles/">Real-time Subtitles</a> for setup.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="STT_PROVIDER">STT_PROVIDER</code></td>
+<td>No</td>
+<td><code>deepgram</code></td>
+<td>Speech-to-text provider: <code>deepgram</code>, <code>kyutai</code>, or <code>voxtral-vllm</code></td>
+</tr>
+<tr>
+<td><code id="TRANSCRIBER_AGENT_NAME">TRANSCRIBER_AGENT_NAME</code></td>
+<td>No</td>
+<td><code>multi-user-transcriber</code></td>
+<td>Agent name for dispatch. Must match the backend's <a href="#ROOM_SUBTITLE_AGENT_NAME"><code>ROOM_SUBTITLE_AGENT_NAME</code></a>.</td>
+</tr>
+<tr>
+<td><code id="ENABLE_SILERO_VAD">ENABLE_SILERO_VAD</code></td>
+<td>No</td>
+<td><code>true</code></td>
+<td>Voice activity detection, for better caption timing</td>
+</tr>
+</tbody>
+</table>
+<p>Then the variables of the provider <a href="#STT_PROVIDER"><code>STT_PROVIDER</code></a> names:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code id="DEEPGRAM_API_KEY">DEEPGRAM_API_KEY</code></td>
+<td>For Deepgram</td>
+<td>--</td>
+<td>Deepgram API key</td>
+</tr>
+<tr>
+<td><code id="DEEPGRAM_STT_MODEL">DEEPGRAM_STT_MODEL</code></td>
+<td>No</td>
+<td><code>nova-3</code></td>
+<td>Deepgram model</td>
+</tr>
+<tr>
+<td><code id="DEEPGRAM_STT_LANGUAGE">DEEPGRAM_STT_LANGUAGE</code></td>
+<td>No</td>
+<td><code>multi</code></td>
+<td>Language code, or <code>multi</code> for automatic detection</td>
+</tr>
+<tr>
+<td><code id="KYUTAI_STT_BASE_URL">KYUTAI_STT_BASE_URL</code></td>
+<td>For Kyutai</td>
+<td>--</td>
+<td>Kyutai service base URL</td>
+</tr>
+<tr>
+<td><code id="KYUTAI_API_KEY">KYUTAI_API_KEY</code></td>
+<td>For Kyutai</td>
+<td>--</td>
+<td>Kyutai API key</td>
+</tr>
+<tr>
+<td><code id="VOXTRAL_VLLM_BASE_URL">VOXTRAL_VLLM_BASE_URL</code></td>
+<td>No</td>
+<td><code>ws://127.0.0.1:8000/v1/realtime</code></td>
+<td>vLLM realtime WebSocket endpoint</td>
+</tr>
+<tr>
+<td><code id="VOXTRAL_VLLM_MODEL">VOXTRAL_VLLM_MODEL</code></td>
+<td>No</td>
+<td><code>mistralai/Voxtral-Mini-4B-Realtime-2602</code></td>
+<td>Model served by vLLM</td>
+</tr>
+<tr>
+<td><code id="VOXTRAL_VLLM_API_KEY">VOXTRAL_VLLM_API_KEY</code></td>
+<td>No</td>
+<td>--</td>
+<td>Bearer token, if the endpoint requires one</td>
+</tr>
+<tr>
+<td><code id="VOXTRAL_VLLM_TARGET_STREAMING_DELAY_MS">VOXTRAL_VLLM_TARGET_STREAMING_DELAY_MS</code></td>
+<td>No</td>
+<td>server default</td>
+<td>Target streaming delay</td>
+</tr>
+</tbody>
+</table>
+<h3 id="metadata-collector-agent">Metadata collector agent<a class="headerlink" href="#metadata-collector-agent" title="Permanent link">&para;</a></h3>
+<p>The agent joins a transcription only when the backend's <a href="#METADATA_COLLECTOR_ENABLED"><code>METADATA_COLLECTOR_ENABLED</code></a> is on.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AWS_S3_ENDPOINT_URL</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>S3-compatible endpoint, with or without a scheme, e.g. <code>garage:9000</code>. <a href="#AWS_S3_SECURE_ACCESS"><code>AWS_S3_SECURE_ACCESS</code></a> picks the scheme, whatever the URL says.</td>
+</tr>
+<tr>
+<td><code>AWS_S3_ACCESS_KEY_ID</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>S3 access key</td>
+</tr>
+<tr>
+<td><code>AWS_S3_SECRET_ACCESS_KEY</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>S3 secret key</td>
+</tr>
+<tr>
+<td><code>AWS_STORAGE_BUCKET_NAME</code></td>
+<td><strong>Yes</strong></td>
+<td>--</td>
+<td>S3 bucket the metadata is written to</td>
+</tr>
+<tr>
+<td><code>AWS_S3_SECURE_ACCESS</code></td>
+<td>No</td>
+<td><code>False</code></td>
+<td>Use HTTPS for S3 requests. The default differs from the summary service's.</td>
+</tr>
+<tr>
+<td><code>AWS_S3_REGION_NAME</code></td>
+<td>No</td>
+<td>--</td>
+<td>S3 region</td>
+</tr>
+<tr>
+<td><code id="AWS_S3_OUTPUT_FOLDER">AWS_S3_OUTPUT_FOLDER</code></td>
+<td>No</td>
+<td><code>metadata</code></td>
+<td>Folder/prefix the metadata is written under. Must match the backend's <a href="#METADATA_COLLECTOR_OUTPUT_FOLDER"><code>METADATA_COLLECTOR_OUTPUT_FOLDER</code></a>.</td>
+</tr>
+<tr>
+<td><code>METADATA_COLLECTOR_AGENT_NAME</code></td>
+<td>No</td>
+<td><code>metadata-collector</code></td>
+<td>Agent name for dispatch. Must match the backend's <code>METADATA_COLLECTOR_AGENT_NAME</code>.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../external-api-addons/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Add-ons">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Add-ons
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="https://github.com/suitenumerique/meet/blob/main/CHANGELOG.md" class="md-footer__link md-footer__link--next" aria-label="Next: Changelog">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Changelog
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/suitenumerique/meet" target="_blank" rel="noopener" title="Meet on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://matrix.to/#/#meet-official:matrix.org" target="_blank" rel="noopener" title="Meet&#x27;s Matrix room" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Matrix</title><path d="M.632.55v22.9H2.28V24H0V0h2.28v.55zm7.043 7.26v1.157h.033a3.3 3.3 0 0 1 1.117-1.024c.433-.245.936-.365 1.5-.365q.81.002 1.481.314c.448.208.785.582 1.02 1.108q.382-.562 1.034-.992.651-.43 1.546-.43.679 0 1.26.167c.388.11.716.286.993.53.276.245.489.559.646.951q.229.587.23 1.417v5.728h-2.349V11.52q0-.43-.032-.812a1.8 1.8 0 0 0-.18-.66 1.1 1.1 0 0 0-.438-.448q-.292-.165-.785-.166-.498 0-.803.189a1.4 1.4 0 0 0-.48.499 2 2 0 0 0-.231.696 5.6 5.6 0 0 0-.06.785v4.768h-2.35v-4.8q.002-.38-.018-.752a2.1 2.1 0 0 0-.143-.688 1.05 1.05 0 0 0-.415-.503c-.194-.125-.476-.19-.854-.19q-.168 0-.439.074c-.18.051-.36.143-.53.282a1.64 1.64 0 0 0-.439.595q-.18.39-.18 1.02v4.966H5.46V7.81zm15.693 15.64V.55H21.72V0H24v24h-2.28v-.55z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.action.edit","content.action.view","navigation.footer","navigation.top","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../javascripts/mermaid-zoom.js"></script>
+      
+        <script src="../../javascripts/console-copy.js"></script>
+      
+    
+  </body>
+</html>

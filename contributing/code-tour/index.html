@@ -1,0 +1,3397 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://documentation-meet.beta.numerique.gouv.fr/contributing/code-tour/">
+      
+      
+      
+      
+        <link rel="prev" href="../develop/">
+      
+      
+        <link rel="next" href="https://github.com/suitenumerique/meet/blob/main/CONTRIBUTING.md">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Code tour - LaSuite Meet Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="LaSuite Meet Documentation" class="md-header__button md-logo" aria-label="LaSuite Meet Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LaSuite Meet Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Code tour
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/suitenumerique/meet" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    suitenumerique/meet
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LaSuite Meet Documentation" class="md-nav__button md-logo" aria-label="LaSuite Meet Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    LaSuite Meet Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/suitenumerique/meet" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    suitenumerique/meet
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Meet
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Using Meet
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/features-controls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Features & Controls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recording & Transcription
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Accessibility & Shortcuts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/large-meeting-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Large meetings and classes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/phone-or-weak-connection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phone or weak connection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/deaf-hard-of-hearing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deaf and hard-of-hearing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/blind-low-vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blind and low-vision
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/guides/sign-language-interpreter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sign-language interpreters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FAQ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/how-meet-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How Meet works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Self-Hosting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Self-Hosting
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/compose/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick Start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Customizing Meet
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker Compose
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Docker Compose
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/compose/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prerequisites
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/compose/deployment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deployment Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/compose/reverse-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reverse Proxy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kubernetes / Helm
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Kubernetes / Helm
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/kubernetes/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prerequisites
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/kubernetes/helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Helm Deployment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/scalingo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scalingo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Configuration
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/livekit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LiveKit & TURN
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Firewall & Ports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SSO & Authentication
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recording
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/transcription/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI Transcription
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/subtitles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real-time Subtitles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/telephony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Telephony
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Email (SMTP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/theming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Theming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/outlook-addin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Outlook Add-in
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operating
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operating
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Security
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/room-purge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Room purge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/configuration/audit-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Audit logging
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../self-hosting/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Check your install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Integrating
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Integrating
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/external-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  External API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Routes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API Routes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/swagger.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application token
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/swagger.html?urls.primaryName=User%27s%20OIDC%20token" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User's OIDC token
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/external-api-addons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Add-ons
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/env-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment Variables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/suitenumerique/meet/blob/main/CHANGELOG.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Contributing
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../develop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Develop locally
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Code tour
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Code tour
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TL;DR
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Backend
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backend">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Models
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        API
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Frontend
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-meet-talks-to-livekit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How Meet talks to LiveKit
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How Meet talks to LiveKit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The pass
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-backend-asks-livekit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the backend asks LiveKit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-livekit-tells-the-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What LiveKit tells the backend
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-frontend-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The frontend side
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary service
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other packages
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deployment files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-audit-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The audit log
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The audit log">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaring-an-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Declaring an action
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auditing-a-drf-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Auditing a DRF view
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auditing-from-anywhere-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Auditing from anywhere else
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-fields-are-filled" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How fields are filled
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emission-never-raises" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Emission never raises
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#admin-pages-need-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Admin pages need nothing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registering-models-and-authentication-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Registering models and authentication methods
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/suitenumerique/meet/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pull requests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tldr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TL;DR
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Backend
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backend">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Models
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        API
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Frontend
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-meet-talks-to-livekit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How Meet talks to LiveKit
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How Meet talks to LiveKit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The pass
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-backend-asks-livekit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the backend asks LiveKit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-livekit-tells-the-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What LiveKit tells the backend
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-frontend-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The frontend side
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary service
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other packages
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deployment files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-audit-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The audit log
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The audit log">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaring-an-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Declaring an action
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auditing-a-drf-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Auditing a DRF view
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auditing-from-anywhere-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Auditing from anywhere else
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-fields-are-filled" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How fields are filled
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emission-never-raises" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Emission never raises
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#admin-pages-need-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Admin pages need nothing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registering-models-and-authentication-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Registering models and authentication methods
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/suitenumerique/meet/edit/main/docs/contributing/code-tour.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/suitenumerique/meet/raw/main/docs/contributing/code-tour.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-code-2" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5M5 16l-3 3 3 3M9 22l3-3-3-3"/></svg>
+      </span>
+      <span class="md-visually-hidden">View source of this page</span>
+    </a>
+  
+
+
+<h1 id="code-tour">Code tour<a class="headerlink" href="#code-tour" title="Permanent link">&para;</a></h1>
+<p>Find each part of Meet's code in the repository before you change it. <a href="../../overview/how-meet-works/">How Meet works</a> explains how the parts work together, and <a href="../develop/">Develop locally</a> how to run them.</p>
+<h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">&para;</a></h2>
+<p>The Django backend is <a href="https://github.com/suitenumerique/meet/tree/main/src/backend"><code>src/backend</code></a>, the React frontend <a href="https://github.com/suitenumerique/meet/tree/main/src/frontend"><code>src/frontend</code></a>, and LiveKit carries the media. The agents, the summary service and the Helm chart each have their own directory under <code>src/</code>.</p>
+<h2 id="the-repository">The repository<a class="headerlink" href="#the-repository" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>meet/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── src/
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   ├── backend/      Django application: API, rooms, recordings, LiveKit control
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── frontend/     React application served to browsers
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── agents/       LiveKit agents: live subtitles, metadata collector
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── summary/      FastAPI service that transcribes and summarizes recordings
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── sdk/          TypeScript SDK: a button that creates a Meet link in another app
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── addons/       Outlook add-in
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── mail/         MJML sources of the emails
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   └── helm/         Helm chart and the helmfile used for local Kubernetes
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├── .github/          CI: pull request checks, image builds, Helm chart release
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── docker/           Dev Keycloak realm, LiveKit, nginx, Garage; DINUM frontend image
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── env.d/            Environment file templates, for development and production
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>├── bin/              Wrappers for docker compose, Tiltfile, release, Scalingo buildpack
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>├── deploy/           The nginx configuration template of the Scalingo deployment
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>├── crowdin/          The Crowdin configuration that syncs the translations
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>├── docs/             This site
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>├── gitlint/          The commit message rule CI applies
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>├── compose.yml       The development stack
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>├── Dockerfile        The backend image, development and production stages
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>├── Makefile          Every development command
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>├── changelog.d/      One news fragment per change, written in each pull request
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>├── towncrier.toml    How towncrier builds CHANGELOG.md from the fragments
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>├── CHANGELOG.md      One line per change, built from the fragments at each release
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>└── UPGRADE.md        What an operator does when upgrading
+</span></code></pre></div>
+<h2 id="backend">Backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
+<p>A <a href="https://www.djangoproject.com/">Django</a> 5.2 project in three parts:</p>
+<ul>
+<li><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/meet"><code>meet</code></a>, the project, holds the settings and the root URLs.</li>
+<li><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core"><code>core</code></a>, an app, holds the code.</li>
+<li><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/demo"><code>demo</code></a>, a second app, holds the <code>create_demo</code> and <code>createsuperuser</code> commands that <code>make demo</code> and <code>make superuser</code> call.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Path under <code>src/backend/</code></th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/meet/settings.py"><code>meet/settings.py</code></a></td>
+<td>Every setting, read from environment variables through django-configurations; each variable is in <a href="../../reference/env-variables/">Environment variables</a>. <a href="../../reference/env-variables/#DJANGO_CONFIGURATION"><code>DJANGO_CONFIGURATION</code></a> picks the class: <code>Development</code> or <code>Test</code> locally, <code>Production</code> on a server</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/meet/celery_app.py"><code>meet/celery_app.py</code></a></td>
+<td>The Celery application the <code>celery-dev</code> worker runs</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/models.py"><code>core/models.py</code></a></td>
+<td>The data model, described under <a href="#models">Models</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/api"><code>core/api/</code></a></td>
+<td>The REST API the frontend calls, under <code>/api/v1.0/</code>, built on <a href="https://www.django-rest-framework.org/">Django REST Framework</a>: viewsets, serializers, permissions, throttling</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/external_api"><code>core/external_api/</code></a></td>
+<td>The API other applications call to create and manage rooms, authenticated with application tokens</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/addons"><code>core/addons/</code></a></td>
+<td>The endpoints of add-ins embedded in other applications, such as the Outlook add-in</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/authentication"><code>core/authentication/</code></a></td>
+<td>Sign-in, and the authentication of requests carrying a LiveKit pass</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/services"><code>core/services/</code></a></td>
+<td>The logic behind the API: the waiting room, presence, invitations, moderation, LiveKit webhooks, phone dial-in, subtitles</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/recording"><code>core/recording/</code></a></td>
+<td>Starting and stopping recordings, and what happens once one ends</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/tasks"><code>core/tasks/</code></a></td>
+<td>Celery tasks: deleting connection-test rooms, deleting files, sending email. They run on the Celery worker when <a href="../../reference/env-variables/#CELERY_ENABLED"><code>CELERY_ENABLED</code></a> is on. Otherwise file deletion and email run inline in the request, and the connection-test room cleanup is not scheduled</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/management/commands"><code>core/management/commands/</code></a></td>
+<td>Maintenance commands: <code>purge_deleted_files</code>, <code>purge_inactive_rooms</code>, <code>clean_pending_files</code>, <code>merge_duplicate_users</code> and <code>disable_rooms_encryption</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/audit"><code>core/audit/</code></a>, <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/auditing.py"><code>core/auditing.py</code></a></td>
+<td>The audit log of room, token and recording operations, see <a href="#the-audit-log">The audit log</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/roomkit"><code>core/roomkit/</code></a></td>
+<td>Meeting-room hardware joining over SIP</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/analytics"><code>core/analytics/</code></a></td>
+<td>Product analytics sent to PostHog, and the feature flags read from it</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/admin.py"><code>core/admin.py</code></a></td>
+<td>The Django admin pages</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/factories.py"><code>core/factories.py</code></a>, <a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/tests"><code>core/tests/</code></a></td>
+<td>Test data factories and the test suite</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/backend/locale"><code>locale/</code></a></td>
+<td>The backend's translations</td>
+</tr>
+</tbody>
+</table>
+<p>Sign-in goes through the <code>oidc_login</code> module of <a href="https://github.com/suitenumerique/django-lasuite">django-lasuite</a>, built on mozilla-django-oidc; <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/urls.py"><code>core/urls.py</code></a> mounts its URLs. Meet's own backend class is in <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/authentication/backends.py"><code>core/authentication/backends.py</code></a>.</p>
+<h3 id="models">Models<a class="headerlink" href="#models" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What it stores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>User</code></td>
+<td>An account, created at the first OIDC sign-in. A staff account signs in to <code>/admin/</code> with its <code>admin_email</code> and a password</td>
+</tr>
+<tr>
+<td><code>Room</code></td>
+<td>A meeting room: its <code>slug</code>, the code in the URL; its <code>access_level</code>, <code>public</code>, <code>trusted</code> or <code>restricted</code>; its <code>configuration</code>, a JSON object every participant receives; its telephony <code>pin_code</code>; and its <code>encryption_mode</code>. Its <code>is_recording_available</code>, <code>is_subtitle_available</code>, <code>is_sip_available</code> and <code>is_telephony_available</code> properties are the one place that says which features a room has</td>
+</tr>
+<tr>
+<td><code>ResourceAccess</code></td>
+<td>A user's role on a room: <code>owner</code>, <code>administrator</code> or <code>member</code></td>
+</tr>
+<tr>
+<td><code>Recording</code>, <code>RecordingAccess</code></td>
+<td>A recording or a transcription, its <code>status</code> from <code>initiated</code> to <code>saved</code> or a failure, and who may see it</td>
+</tr>
+<tr>
+<td><code>Application</code>, <code>ApplicationDomain</code></td>
+<td>An application allowed to call the external API, and the email domains it may act for</td>
+</tr>
+<tr>
+<td><code>File</code></td>
+<td>An uploaded file, such as a custom background image, and its upload state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/urls.py"><code>core/urls.py</code></a> mounts two APIs. The frontend's is described by the schema the backend generates, at <code>/api/v1.0/swagger/</code> under the <code>Development</code> configuration; the other is the <a href="../../reference/external-api/">External API</a>.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Prefix</th>
+<th>Routes and their code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser API</td>
+<td><code>/api/v1.0/</code></td>
+<td><code>users</code>, <code>rooms</code>, <code>resource-accesses</code>, <code>recordings</code>, <code>files</code> and <code>diagnostics</code> from <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/api/viewsets.py"><code>core/api/viewsets.py</code></a>; <code>roomkit</code> from <code>core/roomkit/</code>; <code>addons/sessions</code> from <code>core/addons/</code>; the sign-in routes; <code>config/</code>, the instance's settings for the frontend</td>
+</tr>
+<tr>
+<td>External API</td>
+<td><code>/external-api/v1.0/</code>, mounted only when <a href="../../reference/env-variables/#EXTERNAL_API_ENABLED"><code>EXTERNAL_API_ENABLED</code></a> is on</td>
+<td><code>application</code>, <code>rooms</code> and <code>users</code> from <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/external_api/viewsets.py"><code>core/external_api/viewsets.py</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Most actions on a room are extra routes of <code>RoomViewSet</code>, such as <code>request-entry</code>, <code>start-recording</code> or <code>mute-participant</code>.</p>
+<h2 id="frontend">Frontend<a class="headerlink" href="#frontend" title="Permanent link">&para;</a></h2>
+<p>A <a href="https://react.dev/">React</a> 18 and <a href="https://www.typescriptlang.org/">TypeScript</a> application built with <a href="https://vite.dev/">Vite</a>. Its libraries, whose versions are in <a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/package.json"><code>package.json</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>For</th>
+<th>Library</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Components</td>
+<td><a href="https://react-spectrum.adobe.com/react-aria/">React Aria</a></td>
+</tr>
+<tr>
+<td>Styles</td>
+<td><a href="https://panda-css.com/">Panda CSS</a></td>
+</tr>
+<tr>
+<td>Global state</td>
+<td><a href="https://valtio.dev/">Valtio</a></td>
+</tr>
+<tr>
+<td>Server data</td>
+<td><a href="https://tanstack.com/query">TanStack Query</a></td>
+</tr>
+<tr>
+<td>Routes</td>
+<td><a href="https://github.com/molefrog/wouter">wouter</a></td>
+</tr>
+<tr>
+<td>Translations</td>
+<td>i18next</td>
+</tr>
+<tr>
+<td>Calls</td>
+<td>LiveKit's <a href="https://github.com/livekit/client-sdk-js"><code>livekit-client</code></a> and <a href="https://github.com/livekit/components-js"><code>@livekit/components-react</code></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Path under <code>src/frontend/src/</code></th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/features"><code>features/</code></a></td>
+<td>One directory per feature: <code>rooms</code>, <code>chat</code>, <code>recording</code>, <code>participants</code>, <code>settings</code> and the others. Each keeps its own components, hooks and API calls</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/features/rooms/livekit"><code>features/rooms/livekit/</code></a></td>
+<td>Everything inside a call: the control bar, the participant tiles, the background effects, the LiveKit hooks</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/primitives"><code>primitives/</code></a></td>
+<td>The styled building blocks, <code>Button</code>, <code>ToggleButton</code>, <code>Dialog</code>, <code>Menu</code> and others, wrapping React Aria. A new component uses these rather than raw HTML or a direct React Aria import</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/components"><code>components/</code></a></td>
+<td>Components several features share</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/stores"><code>stores/</code></a></td>
+<td>Valtio stores, one file per concern: <code>layout.ts</code>, <code>chat.ts</code>, <code>recording.ts</code> and the others. A component reads one with <code>useSnapshot()</code> and changes it by assigning to the store</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/api"><code>api/</code></a></td>
+<td><code>fetchApi</code>, which calls the backend, the TanStack Query client, and <code>useConfig</code>, which reads the instance's settings from <code>/api/v1.0/config/</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/hooks"><code>hooks/</code></a></td>
+<td>Hooks shared across features, such as <code>useScreenReaderAnnounce</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/locales"><code>locales/</code></a>, <a href="https://github.com/suitenumerique/meet/tree/main/src/frontend/src/i18n"><code>i18n/</code></a></td>
+<td>One JSON file per namespace and language, and the i18next setup</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/routes.ts"><code>routes.ts</code></a></td>
+<td>The pages and their URLs</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/utils/livekit.ts"><code>utils/livekit.ts</code></a></td>
+<td>Browser detection the LiveKit workarounds rely on</td>
+</tr>
+</tbody>
+</table>
+<p>Server data, such as a room or the list of recordings, goes through TanStack Query. A Valtio store holds what only the browser knows, such as the layout or an open panel.</p>
+<p>Accessibility follows these patterns:</p>
+<ul>
+<li>Every interactive element has an accessible name, from its visible text or an <code>aria-label</code> read through <code>t()</code>. <a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/features/rooms/livekit/components/controls/HandToggle.tsx"><code>HandToggle.tsx</code></a> shows the usual shape: a <code>ToggleButton</code> from the primitives, its label and tooltip translated.</li>
+<li>A state change the screen does not show, such as a recording starting, is announced with <code>useScreenReaderAnnounce()</code>.</li>
+<li>A room event goes through the toasts of <a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/features/notifications/components/ToastProvider.tsx"><code>ToastProvider.tsx</code></a>.</li>
+<li>A tooltip shown in picture-in-picture uses <code>VisualOnlyTooltip</code> instead of <code>TooltipWrapper</code>, so a screen reader does not read it twice. For the same reason, an element that only shows something carries no <code>aria-live</code>: announce the change once, with <code>useScreenReaderAnnounce()</code>.</li>
+<li>A React Aria <code>Dialog</code> traps focus and gives it back to the button that opened it. A side panel or a custom toolbar does neither: move focus into it yourself, with <code>autoFocus</code>, a <code>ref.focus()</code> or a <code>FocusScope</code>.</li>
+</ul>
+<h2 id="how-meet-talks-to-livekit">How Meet talks to LiveKit<a class="headerlink" href="#how-meet-talks-to-livekit" title="Permanent link">&para;</a></h2>
+<h3 id="the-pass">The pass<a class="headerlink" href="#the-pass" title="Permanent link">&para;</a></h3>
+<p>The pass is the LiveKit access token the backend signs for each participant; the browser connects to LiveKit with it, as <a href="../../overview/how-meet-works/#joining-a-meeting">Joining a meeting</a> describes.</p>
+<p><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/utils.py"><code>generate_token()</code></a> in <code>core/utils.py</code> builds it. The token's name is the participant's display name, and it carries three attributes: <code>room_role</code>, <code>is_authenticated</code> and <code>color</code>, the last derived from the participant's identity.</p>
+<p>Owners and administrators get LiveKit's <code>room_admin</code> grant, which lets them moderate.</p>
+<p>The pass reaches the browser two ways:</p>
+<ul>
+<li>In the <code>livekit</code> field of the answer to <code>POST /api/v1.0/rooms/&lt;id&gt;/join/</code>, the <code>join</code> action of <code>RoomViewSet</code> in <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/api/viewsets.py"><code>core/api/viewsets.py</code></a>, when the visitor may enter at once. The display name travels in its body, as <code>username</code>; reading a room returns no pass.</li>
+<li>In the answer to <code>POST /api/v1.0/rooms/&lt;id&gt;/request-entry/</code>, once someone admits the visitor from the waiting room, from <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/services/lobby.py"><code>core/services/lobby.py</code></a>.</li>
+</ul>
+<p>The pass also authenticates the API calls a participant makes during a call, signed in or not. They accept it through <code>LiveKitTokenAuthentication</code> in <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/authentication/livekit.py"><code>core/authentication/livekit.py</code></a>.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Browser
+    participant Backend
+    participant LiveKit
+
+    Browser-&gt;&gt;Backend: POST /api/v1.0/rooms/{id}/join/ {username}
+    Backend--&gt;&gt;Browser: room, with livekit {url, token, room}
+    Browser-&gt;&gt;LiveKit: WebSocket with the token
+    Browser-&gt;&gt;LiveKit: publish microphone and camera
+    Backend-&gt;&gt;LiveKit: room metadata, data messages, moderation, egress, agents
+    LiveKit-&gt;&gt;Backend: POST /api/v1.0/rooms/webhooks-livekit/</code></pre>
+<h3 id="what-the-backend-asks-livekit">What the backend asks LiveKit<a class="headerlink" href="#what-the-backend-asks-livekit" title="Permanent link">&para;</a></h3>
+<p>Every call goes through the client that <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/utils.py"><code>create_livekit_client()</code></a> returns.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Backend side</th>
+<th>What the frontend does with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room metadata: the room's configuration, access level and encryption mode, and the recording state</td>
+<td><code>RoomManagement.update_metadata()</code> in <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/services/room_management.py"><code>core/services/room_management.py</code></a>. The encryption mode is there from the start: <code>generate_token()</code> in <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/utils.py"><code>core/utils.py</code></a> puts it in the token, and LiveKit applies it when that token creates the room</td>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/features/rooms/livekit/components/RoomMetadataSynchronizer.tsx"><code>RoomMetadataSynchronizer</code></a> copies the configuration and access level into the cached room, and <a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/features/recording/hooks/useRecordingStatuses.ts"><code>useRecordingStatuses</code></a> reads the recording state. Nothing reads the encryption mode yet</td>
+</tr>
+<tr>
+<td>Data messages to every participant, such as someone waiting to enter</td>
+<td><code>notify_participants()</code> in <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/utils.py"><code>core/utils.py</code></a></td>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/features/notifications/MainNotificationToast.tsx"><code>MainNotificationToast.tsx</code></a> turns them into toasts and sounds</td>
+</tr>
+<tr>
+<td>Muting, removing and updating a participant</td>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/services/participants_management.py"><code>core/services/participants_management.py</code></a></td>
+<td>LiveKit applies it to the participant's connection</td>
+</tr>
+<tr>
+<td>Recording, through LiveKit Egress</td>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/recording/worker/services.py"><code>core/recording/worker/services.py</code></a>, behind <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/recording/worker/mediator.py"><code>mediator.py</code></a></td>
+<td>Shows the state carried by the room metadata</td>
+</tr>
+<tr>
+<td>Sending an agent into a room</td>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/services/subtitle.py"><code>core/services/subtitle.py</code></a> for subtitles, <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/recording/services/metadata_collector.py"><code>core/recording/services/metadata_collector.py</code></a> during a transcription</td>
+<td>Shows the subtitles the agent publishes</td>
+</tr>
+<tr>
+<td>Phone dial-in rules, which route a caller's PIN to the room. An encrypted room has none: <code>RoomManagement.sync_dispatch_rule()</code> deletes or creates the rule when the encryption mode changes</td>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/services/sip_management.py"><code>core/services/sip_management.py</code></a></td>
+<td>Nothing: the caller joins as an audio-only participant</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-livekit-tells-the-backend">What LiveKit tells the backend<a class="headerlink" href="#what-livekit-tells-the-backend" title="Permanent link">&para;</a></h3>
+<p>LiveKit posts its events to <code>/api/v1.0/rooms/webhooks-livekit/</code>, the <code>webhooks_livekit</code> action of <code>RoomViewSet</code>. <code>LiveKitEventsService</code> in <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/services/livekit_events.py"><code>core/services/livekit_events.py</code></a> checks the signature, then handles each event:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>What the backend does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>egress_updated</code></td>
+<td>Updates the recording's status</td>
+</tr>
+<tr>
+<td><code>egress_ended</code></td>
+<td>Clears the recording state from the room metadata and stops the metadata collector. On success, <a href="https://github.com/suitenumerique/meet/blob/main/src/backend/core/recording/event/notification.py"><code>core/recording/event/notification.py</code></a> emails a screen recording's link to the people <a href="../../self-hosting/configuration/email/">Email</a> names, and sends a transcription to the summary service</td>
+</tr>
+<tr>
+<td><code>room_started</code></td>
+<td>Closes the LiveKit room again if its Meet room was deleted; otherwise records the start time <code>purge_inactive_rooms</code> reads, syncs the room metadata when it lacks the room's current encryption mode, and creates the room's phone dial-in rule when telephony or Roomkit is on, unless the room is encrypted</td>
+</tr>
+<tr>
+<td><code>room_finished</code></td>
+<td>Deletes that rule and clears the room's presence and waiting-room state</td>
+</tr>
+<tr>
+<td><code>participant_left</code></td>
+<td>Removes the participant from the presence cache, unless <a href="../../reference/env-variables/#PRESENCE_CLEAR_ON_PARTICIPANT_LEFT"><code>PRESENCE_CLEAR_ON_PARTICIPANT_LEFT</code></a> is off</td>
+</tr>
+</tbody>
+</table>
+<p>Any other event is acknowledged and ignored, and so is every event of a connection-test room or of a room whose name <a href="../../reference/env-variables/#LIVEKIT_WEBHOOK_EVENTS_FILTER_REGEX"><code>LIVEKIT_WEBHOOK_EVENTS_FILTER_REGEX</code></a> does not match. In development, LiveKit finds the endpoint through the <code>webhook</code> section of <a href="https://github.com/suitenumerique/meet/blob/main/docker/livekit/config/livekit-server.yaml"><code>docker/livekit/config/livekit-server.yaml</code></a>.</p>
+<h3 id="the-frontend-side">The frontend side<a class="headerlink" href="#the-frontend-side" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/features/rooms/components/Conference.tsx"><code>Conference.tsx</code></a> joins the room with <code>POST /api/v1.0/rooms/&lt;id&gt;/join/</code>, through <a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/features/rooms/api/joinRoom.ts"><code>joinRoom.ts</code></a>, builds the LiveKit <code>Room</code> with Meet's options, and renders <code>&lt;LiveKitRoom&gt;</code> with the pass and the server URL. When the answer carries no pass, it shows the waiting room instead. It also holds the browser workarounds, such as an early WebSocket that lets Firefox connect behind some proxies, when <code>enable_firefox_proxy_workaround</code> is on.</p>
+<p>The call's interface is <a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/src/features/rooms/livekit/prefabs/VideoConference.tsx"><code>VideoConference.tsx</code></a>.</p>
+<h2 id="agents">Agents<a class="headerlink" href="#agents" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/suitenumerique/meet/tree/main/src/agents"><code>src/agents</code></a> holds two LiveKit agents, workers that LiveKit sends into a room as silent participants when the backend asks.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/agents/multi_user_transcriber.py"><code>multi_user_transcriber.py</code></a></td>
+<td>Live subtitles: transcribes each speaker and publishes the text to the room</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/agents/voxtral_vllm_stt.py"><code>voxtral_vllm_stt.py</code></a></td>
+<td>The speech-to-text plugin for Voxtral served by vLLM, one of the subtitles providers</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/agents/metadata_collector.py"><code>metadata_collector.py</code></a></td>
+<td>During a transcription, records who speaks when, connections and chat, and writes them to S3 for the summary service</td>
+</tr>
+</tbody>
+</table>
+<p>Their settings are under <a href="../../reference/env-variables/#agents">Agents</a>.</p>
+<h2 id="summary-service">Summary service<a class="headerlink" href="#summary-service" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/suitenumerique/meet/tree/main/src/summary"><code>src/summary</code></a> is a <a href="https://fastapi.tiangolo.com/">FastAPI</a> application with <a href="https://docs.celeryq.dev/">Celery</a> workers:</p>
+<ul>
+<li>The backend posts a recording to its API, <a href="https://github.com/suitenumerique/meet/blob/main/src/summary/summary/api/route/tasks_v2.py"><code>summary/api/route/tasks_v2.py</code></a>.</li>
+<li>The workers in <a href="https://github.com/suitenumerique/meet/blob/main/src/summary/summary/core/celery_worker.py"><code>summary/core/celery_worker.py</code></a> transcribe it, summarize it and report back to the backend's <code>/api/v1.0/recordings/external-process-hook/</code>.</li>
+</ul>
+<p>The queues and the order of the steps are in <a href="../../overview/how-meet-works/#transcription-and-summary">How Meet works</a>, and the settings under <a href="../../reference/env-variables/#summary-service">Summary service</a>.</p>
+<h2 id="other-packages">Other packages<a class="headerlink" href="#other-packages" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/sdk"><code>src/sdk</code></a></td>
+<td>The SDK in <code>library/</code>, published on npm as <code>@gouvfr-lasuite/visio-sdk</code>, which adds to another web application a button that creates a Meet link, and a sample application using it in <code>consumer/</code>. Its own guide is <a href="https://github.com/suitenumerique/meet/blob/main/src/sdk/library/CONTRIBUTING.md"><code>src/sdk/library/CONTRIBUTING.md</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/addons/outlook"><code>src/addons/outlook</code></a></td>
+<td>The Outlook add-in that adds a Meet link to an event, calling <a href="https://github.com/suitenumerique/meet/tree/main/src/backend/core/addons"><code>core/addons/</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/mail"><code>src/mail</code></a></td>
+<td>The MJML sources of the emails, compiled as <a href="../develop/#email-templates">Email templates</a> describes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="deployment-files">Deployment files<a class="headerlink" href="#deployment-files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/helm/meet"><code>src/helm/meet</code></a></td>
+<td>The Helm chart. Its values are documented in its <a href="https://github.com/suitenumerique/meet/blob/main/src/helm/meet/README.md"><code>README.md</code></a>, which <code>generate-readme.sh</code> regenerates from <code>values.yaml</code>. <a href="../../self-hosting/kubernetes/helm/">Helm deployment</a> covers deploying it</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/src/helm/helmfile.yaml.gotmpl"><code>src/helm/helmfile.yaml.gotmpl</code></a>, <a href="https://github.com/suitenumerique/meet/tree/main/src/helm/env.d"><code>src/helm/env.d</code></a></td>
+<td>The helmfile and the values of the <code>dev-keycloak</code> and <code>dev-dinum</code> environments that Tilt deploys</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/env.d/development"><code>env.d/development</code></a></td>
+<td>One <code>.dist</code> template per service of the development stack, which <a href="../develop/#first-run">First run</a> copies</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/env.d/production.dist"><code>env.d/production.dist</code></a></td>
+<td>The production templates. The directory carries the <code>.dist</code> suffix, not the files, so each keeps its name when the <a href="../../self-hosting/compose/deployment-guide/">Deployment guide</a> downloads it</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/blob/main/Dockerfile"><code>Dockerfile</code></a>, <a href="https://github.com/suitenumerique/meet/blob/main/src/frontend/Dockerfile"><code>src/frontend/Dockerfile</code></a>, <a href="https://github.com/suitenumerique/meet/tree/main/docker/dinum-frontend"><code>docker/dinum-frontend</code></a></td>
+<td>The backend image, the frontend image, and the frontend image with the French government's styles</td>
+</tr>
+<tr>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/deploy"><code>deploy/</code></a>, <a href="https://github.com/suitenumerique/meet/blob/main/Procfile"><code>Procfile</code></a></td>
+<td>The Scalingo deployment, described in <a href="../../self-hosting/scalingo/">Scalingo</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-audit-log">The audit log<a class="headerlink" href="#the-audit-log" title="Permanent link">&para;</a></h2>
+<p><a href="../../self-hosting/configuration/audit-logging/">Audit logging</a> describes what each event holds and how operators collect it.</p>
+<h3 id="declaring-an-action">Declaring an action<a class="headerlink" href="#declaring-an-action" title="Permanent link">&para;</a></h3>
+<p>Every action is declared once, in <code>core/auditing.py</code>, as an <code>audit.Action</code> constant. An action may carry its ECS category and types, which then apply to every event it emits; a type its category does not expect fails at import time:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">APPLICATION_TOKEN_ISSUE</span> <span class="o">=</span> <span class="n">audit</span><span class="o">.</span><span class="n">Action</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">"application.token.issue"</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">category</span><span class="o">=</span><span class="n">EventCategory</span><span class="o">.</span><span class="n">AUTHENTICATION</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">types</span><span class="o">=</span><span class="p">(</span><span class="n">EventType</span><span class="o">.</span><span class="n">START</span><span class="p">,),</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">ROOM_CREATE</span> <span class="o">=</span> <span class="n">audit</span><span class="o">.</span><span class="n">Action</span><span class="p">(</span><span class="s2">"room.create"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>core/auditing.py</code> imports nothing but the audit facility and leaf helpers such as <code>core.services.transit_code</code>, so that any module can import it, authentication classes included. Models and authentication classes are registered separately, in <code>core/audit_registry.py</code>.</p>
+<h3 id="auditing-a-drf-view">Auditing a DRF view<a class="headerlink" href="#auditing-a-drf-view" title="Permanent link">&para;</a></h3>
+<p>A DRF view only declares the actions it audits: everything else is derived from the response.</p>
+<p>CRUD actions are mapped in <code>audit_actions</code>. An extra action names its own on its route, so that renaming its method cannot silently stop auditing it:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">core</span><span class="w"> </span><span class="kn">import</span> <span class="n">audit</span><span class="p">,</span> <span class="n">auditing</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">RoomViewSet</span><span class="p">(</span><span class="n">audit</span><span class="o">.</span><span class="n">AuditViewMixin</span><span class="p">,</span> <span class="n">viewsets</span><span class="o">.</span><span class="n">GenericViewSet</span><span class="p">):</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">audit_actions</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"create"</span><span class="p">:</span> <span class="n">auditing</span><span class="o">.</span><span class="n">ROOM_CREATE</span><span class="p">,</span> <span class="s2">"retrieve"</span><span class="p">:</span> <span class="n">auditing</span><span class="o">.</span><span class="n">ROOM_RETRIEVE</span><span class="p">}</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">perform_create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">serializer</span><span class="p">):</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">audit_target</span> <span class="o">=</span> <span class="n">serializer</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"post"</span><span class="p">],</span> <span class="n">audit_action</span><span class="o">=</span><span class="n">auditing</span><span class="o">.</span><span class="n">RECORDING_START</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">start_room_recording</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span> <span class="o">...</span>
+</span></code></pre></div>
+<p><code>AuditViewMixin</code> fills in the rest:</p>
+<ul>
+<li>The ECS category and types come from the action, or default to <code>api</code> and the DRF action.</li>
+<li>The outcome, reason and status code come from the response status: 401, 403 and 429 are <code>denied</code>, other errors are <code>failure</code>, filed as <a href="../../self-hosting/configuration/audit-logging/#classification">Classification</a> describes.</li>
+<li>The target is the object <code>get_object()</code> returned, unless the view assigns <code>audit_target</code>.</li>
+<li>A view can also assign <code>audit_user_target</code>, <code>audit_details</code> and <code>audit_actor</code>, where <code>None</code> records no account, or override <code>get_audit_fields()</code>.</li>
+<li>For one response, a view can set <code>audit_skip</code> to emit nothing.</li>
+</ul>
+<h3 id="auditing-from-anywhere-else">Auditing from anywhere else<a class="headerlink" href="#auditing-from-anywhere-else" title="Permanent link">&para;</a></h3>
+<p>Outside of <code>AuditViewMixin</code>, from a view or deeper in a service, call <code>audit.log</code>. A <code>category</code> or <code>types</code> given here wins over the action's:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">audit</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">auditing</span><span class="o">.</span><span class="n">USER_PROVISION</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">user</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Without <code>request=</code>, the event reads the context of the request being served, <code>audit.request_context()</code>, which <code>AuditLogMiddleware</code> captures when the request comes in. Outside a request, as in a Celery task, the context is empty and the actor is the system.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>That context holds the Django request. DRF copies the user and auth onto the Django request, but not the authenticator, so a call made inside a DRF view without <code>request=</code> should pass <code>auth_method=</code>.</p>
+</div>
+<h3 id="how-fields-are-filled">How fields are filled<a class="headerlink" href="#how-fields-are-filled" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Request fields</strong> are read from the request: the real client address, the path, the user agent and the request id.</li>
+<li><strong>The actor</strong> comes from <code>request.user</code>, <code>request.auth</code> and the DRF authenticator, as <a href="../../self-hosting/configuration/audit-logging/#actors">Actors</a> describes. <code>audit.register_auth_method</code> maps the authenticator's class to an auth method, see <a href="#registering-models-and-authentication-methods">Registering models</a>. Without a request, the actor is the system. Override the actor with <code>actor=</code>, <code>actor_type=</code>, <code>auth_method=</code> and <code>client_id=</code>; an explicit <code>actor_type=</code> keeps the signed-in account. <code>actor=None</code> records no account: for a caller failing to authenticate, an application acting before it is given a delegated user, or the system.</li>
+<li><strong>The target</strong> is described by its model name, its primary key and the <code>fields</code> its model is registered with, see <a href="../../self-hosting/configuration/audit-logging/#targets">Targets</a>. A model that is not registered is still identified. The account the action is about, <code>user.target</code>, is found from the target, unless given as <code>user_target=</code>. Name a service the backend calls with <code>target_service=</code>. Any other keyword argument is recorded under <code>lasuite.details</code>.</li>
+</ul>
+<h3 id="emission-never-raises">Emission never raises<a class="headerlink" href="#emission-never-raises" title="Permanent link">&para;</a></h3>
+<p>A broken configuration or value is reported on the application logger and to Sentry, and the business operation goes on. A registered field that cannot be read is left out of the target, and the event is still emitted.</p>
+<h3 id="admin-pages-need-nothing">Admin pages need nothing<a class="headerlink" href="#admin-pages-need-nothing" title="Permanent link">&para;</a></h3>
+<p>Every admin class, Django's own included, is audited as it is registered, by <code>AuditedAdminSite</code> in <code>core/audit/admin.py</code>. Registering a new admin's model only adds its category and allowed values.</p>
+<h3 id="registering-models-and-authentication-methods">Registering models and authentication methods<a class="headerlink" href="#registering-models-and-authentication-methods" title="Permanent link">&para;</a></h3>
+<p>The project describes itself to the audit facility in code, in <code>core/audit_registry.py</code>. Once the audit app is ready, it imports the <code>audit_registry</code> module of every installed app.</p>
+<p><strong><code>audit.register(Model, ...)</code></strong> tells the audit log how to handle a model:</p>
+<ul>
+<li><code>fields</code>: the fields describing it as a target;</li>
+<li><code>admin_values</code>: the fields whose before and after values may be recorded for admin writes;</li>
+<li><code>category</code>: the ECS category of its admin writes;</li>
+<li><code>entity_type</code>: its ECS entity type, when one of the allowed values fits, such as <code>application</code> or <code>user</code>;</li>
+<li><code>user_target</code>: the attribute holding the account an event on it is about, such as <code>user</code> for an access.</li>
+</ul>
+<p>A proxy model falls back to its concrete model. Registering a model twice raises <code>AlreadyRegistered</code>, and an entity type ECS does not allow raises <code>ValueError</code>.</p>
+<p><strong><code>audit.register_auth_method(klass, name)</code></strong> sets the <code>lasuite.auth.method</code> of a DRF authentication class or of a login backend. A DRF class inherits the name of its closest registered base, and DRF's own classes are built in. A login backend must be registered itself, because custom backends often subclass <code>ModelBackend</code> just for its permission checks. <code>ModelBackend</code> is built in as <code>password</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../develop/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Develop locally">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Develop locally
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="https://github.com/suitenumerique/meet/blob/main/CONTRIBUTING.md" class="md-footer__link md-footer__link--next" aria-label="Next: Pull requests">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Pull requests
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/suitenumerique/meet" target="_blank" rel="noopener" title="Meet on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://matrix.to/#/#meet-official:matrix.org" target="_blank" rel="noopener" title="Meet&#x27;s Matrix room" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Matrix</title><path d="M.632.55v22.9H2.28V24H0V0h2.28v.55zm7.043 7.26v1.157h.033a3.3 3.3 0 0 1 1.117-1.024c.433-.245.936-.365 1.5-.365q.81.002 1.481.314c.448.208.785.582 1.02 1.108q.382-.562 1.034-.992.651-.43 1.546-.43.679 0 1.26.167c.388.11.716.286.993.53.276.245.489.559.646.951q.229.587.23 1.417v5.728h-2.349V11.52q0-.43-.032-.812a1.8 1.8 0 0 0-.18-.66 1.1 1.1 0 0 0-.438-.448q-.292-.165-.785-.166-.498 0-.803.189a1.4 1.4 0 0 0-.48.499 2 2 0 0 0-.231.696 5.6 5.6 0 0 0-.06.785v4.768h-2.35v-4.8q.002-.38-.018-.752a2.1 2.1 0 0 0-.143-.688 1.05 1.05 0 0 0-.415-.503c-.194-.125-.476-.19-.854-.19q-.168 0-.439.074c-.18.051-.36.143-.53.282a1.64 1.64 0 0 0-.439.595q-.18.39-.18 1.02v4.966H5.46V7.81zm15.693 15.64V.55H21.72V0H24v24h-2.28v-.55z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.action.edit","content.action.view","navigation.footer","navigation.top","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../javascripts/mermaid-zoom.js"></script>
+      
+        <script src="../../javascripts/console-copy.js"></script>
+      
+    
+  </body>
+</html>
