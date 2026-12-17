@@ -5548,10 +5548,10 @@ production.</p>
 <td>Maximum retries for a failed Celery task</td>
 </tr>
 <tr>
-<td><code id="FILE_DOWNLOAD_RETRYABLE_STATUS_LIST">FILE_DOWNLOAD_RETRYABLE_STATUS_LIST</code></td>
+<td><code id="HTTP_RETRYABLE_STATUS_LIST">HTTP_RETRYABLE_STATUS_LIST</code></td>
 <td>No</td>
 <td><code>[408, 429, 500, 502, 503, 504]</code></td>
-<td>HTTP status codes for which a failed file download is retried, up to <code>CELERY_MAX_RETRIES</code> times. Timeouts and interrupted transfers are always retried; any other status fails the task immediately</td>
+<td>HTTP status codes eligible for task retries when downloading recordings, calling WhisperX, delivering webhooks, or pushing to Docs. Timeouts and interrupted transfers are also eligible</td>
 </tr>
 <tr>
 <td><code id="TRANSCRIBE_QUEUE_V2">TRANSCRIBE_QUEUE_V2</code></td>
