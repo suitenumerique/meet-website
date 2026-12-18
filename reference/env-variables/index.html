@@ -5419,6 +5419,12 @@ production.</p>
 <td>Maximum recording duration in <strong>seconds</strong>; longer recordings are not transcribed. Separate from the backend's own <code>RECORDING_MAX_DURATION</code>, which is in milliseconds.</td>
 </tr>
 <tr>
+<td><code id="RECORDING_ID_PATTERN">RECORDING_ID_PATTERN</code></td>
+<td>No</td>
+<td>UUID file name</td>
+<td>Regular expression applied to the path of the recording URL; its first group is the recording ID tagged on Sentry errors. The default matches the backend's <code>&lt;folder&gt;/&lt;recording id&gt;.&lt;extension&gt;</code> keys.</td>
+</tr>
+<tr>
 <td><code id="HALLUCINATION_PATTERNS">HALLUCINATION_PATTERNS</code></td>
 <td>No</td>
 <td><code>["Vap'n'Roll Thierry"]</code></td>
