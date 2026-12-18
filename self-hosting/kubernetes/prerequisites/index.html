@@ -2321,7 +2321,7 @@
 <h2 id="external-services">External services<a class="headerlink" href="#external-services" title="Permanent link">&para;</a></h2>
 <p>The chart deploys none of these, and managed services suit production. The <a href="../helm/">Helm Deployment</a> examples use in-cluster hostnames such as <code>postgresql.meet.svc.cluster.local</code>: put yours instead.</p>
 <ul>
-<li><a href="https://www.postgresql.org/">PostgreSQL</a>: Meet's database.</li>
+<li><a href="https://www.postgresql.org/">PostgreSQL</a> 15 or later: Meet's database.</li>
 <li><a href="https://redis.io/">Redis</a>: <a href="https://docs.celeryq.dev/">Celery</a>'s queues and LiveKit's state.</li>
 <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html">S3</a>-compatible storage: <a href="../../configuration/recording/">recordings</a> and uploaded backgrounds.</li>
 <li>An <a href="https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol">SMTP</a> relay: <a href="../../configuration/email/">invitations and recording links</a>.</li>
