@@ -2297,8 +2297,8 @@
 
 
 <h1 id="add-ons">Add-ons<a class="headerlink" href="#add-ons" title="Permanent link">&para;</a></h1>
-<p>An add-in runs in an iframe inside another application, such as Outlook, and gets an <a href="../external-api/#getting-a-token">External API</a> token for its user by having them sign in to Meet in a popup.</p>
-<p>The session endpoints under <code>/api/v1.0/addons/sessions/</code> need <a href="../env-variables/#add-ons"><code>ADDONS_ENABLED=True</code></a> and answer 404 without it.</p>
+<p>An add-in runs inside another application, such as Outlook or Thunderbird, and gets an <a href="../external-api/#getting-a-token">External API</a> token for its user by having them sign in to Meet in a popup.</p>
+<p>The session endpoints under <code>/api/v1.0/addons/sessions/</code> need <a href="../env-variables/#add-ons"><code>ADDONS_ENABLED=True</code></a> and answer 404 without it. Both add-ons write the <code>url</code> of the room they create, so <a href="../env-variables/#APPLICATION_BASE_URL"><code>APPLICATION_BASE_URL</code></a> has to be set as well, to the origin Meet is opened at, without a trailing slash: <code>https://meet.example.com</code>.</p>
 <h2 id="available-add-ons">Available add-ons<a class="headerlink" href="#available-add-ons" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2315,9 +2315,9 @@
 <td>Available: <a href="../../self-hosting/configuration/outlook-addin/">serve it</a></td>
 </tr>
 <tr>
-<td>Thunderbird</td>
-<td>The same for Thunderbird</td>
-<td>In progress: <a href="https://github.com/suitenumerique/meet/pull/1581">#1581</a></td>
+<td><a href="https://github.com/suitenumerique/meet/tree/main/src/addons/thunderbird">Thunderbird</a></td>
+<td>Adds a meeting link to a Thunderbird calendar event</td>
+<td>Available: <a href="https://github.com/suitenumerique/meet/blob/main/src/addons/thunderbird/README.md#package-and-distribute">build and serve it</a></td>
 </tr>
 <tr>
 <td>Zimbra</td>
@@ -2326,9 +2326,10 @@
 </tr>
 </tbody>
 </table>
+<p>The Thunderbird add-on is built for one Meet server and installed from a file. Its <a href="https://github.com/suitenumerique/meet/blob/main/src/addons/thunderbird/README.md">README</a> covers building it, the pages your server has to serve for its sign-in popup, and getting it to your users.</p>
 <h2 id="authentication-flow">Authentication flow<a class="headerlink" href="#authentication-flow" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
-    participant Addon as Add-in&lt;br/&gt;(iframe)
+    participant Addon as Add-in
     participant Backend as Meet Backend
     participant Dialog as Auth Dialog&lt;br/&gt;(popup)
     participant User
@@ -2376,6 +2377,10 @@
 <div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">}</span>
 </span></code></pre></div></p>
 <p>This binds a token for the signed-in user to the session. A transit token works once: replaying it returns 400.</p>
+<div class="admonition warning">
+<p class="admonition-title">Only the add-in may hand the transit token to the callback page</p>
+<p>Whoever started the session receives the token of whoever completes this step. A callback page that took a transit token from its address, or from any window, would let a website obtain a token for a signed-in visitor. The Outlook add-in sends the transit token to the dialog it opened, and the Thunderbird add-on injects it into the popup it opened.</p>
+</div>
 <h2 id="step-3-poll-for-access-token">Step 3: Poll for access token<a class="headerlink" href="#step-3-poll-for-access-token" title="Permanent link">&para;</a></h2>
 <div class="language-http highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="err">POST /api/v1.0/addons/sessions/poll/</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="err">X-CSRFToken: def456...</span>
