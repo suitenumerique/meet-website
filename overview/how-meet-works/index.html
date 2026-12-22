@@ -2853,7 +2853,7 @@
 <p>Live subtitles come from an agent. When someone clicks <strong>Show subtitles</strong>, the backend asks LiveKit to send the subtitles agent into the meeting. The agent then:</p>
 <ul>
 <li>listens to each speaker separately;</li>
-<li>sends their audio to a speech-to-text provider: <a href="https://deepgram.com/">Deepgram</a>, <a href="https://kyutai.org/">Kyutai</a> or <a href="https://mistral.ai/news/voxtral">Voxtral</a>;</li>
+<li>sends their audio to a speech-to-text provider: <a href="https://deepgram.com/">Deepgram</a>, <a href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b">Nemotron</a>, <a href="https://kyutai.org/">Kyutai</a> or <a href="https://mistral.ai/news/voxtral">Voxtral</a>;</li>
 <li>publishes the text back into the meeting as captions, and keeps none of it.</li>
 </ul>
 <p>Setup is in <a href="../../self-hosting/configuration/subtitles/">Real-time Subtitles</a>.</p>

@@ -5754,7 +5754,7 @@ production.</p>
 <td><code id="STT_PROVIDER">STT_PROVIDER</code></td>
 <td>No</td>
 <td><code>deepgram</code></td>
-<td>Speech-to-text provider: <code>deepgram</code>, <code>kyutai</code>, or <code>voxtral-vllm</code></td>
+<td>Speech-to-text provider: <code>deepgram</code>, <code>nemotron</code>, <code>kyutai</code>, or <code>voxtral-vllm</code></td>
 </tr>
 <tr>
 <td><code id="TRANSCRIBER_AGENT_NAME">TRANSCRIBER_AGENT_NAME</code></td>
@@ -5766,7 +5766,7 @@ production.</p>
 <td><code id="ENABLE_SILERO_VAD">ENABLE_SILERO_VAD</code></td>
 <td>No</td>
 <td><code>true</code></td>
-<td>Voice activity detection, for better caption timing</td>
+<td>Voice activity detection, for better caption timing. <code>nemotron</code> needs it: it finds the utterances and keeps silence off the server</td>
 </tr>
 <tr>
 <td><code id="SUBTITLE_IDLE_TIMEOUT_S">SUBTITLE_IDLE_TIMEOUT_S</code></td>
@@ -5840,6 +5840,30 @@ production.</p>
 <td>No</td>
 <td>server default</td>
 <td>Target streaming delay</td>
+</tr>
+<tr>
+<td><code id="NEMOTRON_STT_BASE_URL">NEMOTRON_STT_BASE_URL</code></td>
+<td>No</td>
+<td><code>ws://127.0.0.1:8080</code></td>
+<td>NeMo-Speech.cpp server, as <code>ws://host:port</code>: the agent adds the realtime route. See <a href="../../self-hosting/configuration/subtitles/#self-hosting-nemotron">Self-hosting Nemotron</a></td>
+</tr>
+<tr>
+<td><code id="NEMOTRON_STT_API_KEY">NEMOTRON_STT_API_KEY</code></td>
+<td>No</td>
+<td>--</td>
+<td>Bearer token: the server's <code>NEMO_SPEECH_HTTP_API_KEY</code></td>
+</tr>
+<tr>
+<td><code id="NEMOTRON_STT_LANGUAGE">NEMOTRON_STT_LANGUAGE</code></td>
+<td>No</td>
+<td>detected</td>
+<td>A locale of the model, such as <code>fr-FR</code>, or <code>auto</code> to detect it</td>
+</tr>
+<tr>
+<td><code id="NEMOTRON_STT_CHUNK_MS">NEMOTRON_STT_CHUNK_MS</code></td>
+<td>No</td>
+<td><code>160</code></td>
+<td>Audio sent per message, in milliseconds: the chunk of the server's <code>asr.streaming.rnnt_right_context</code></td>
 </tr>
 </tbody>
 </table>
