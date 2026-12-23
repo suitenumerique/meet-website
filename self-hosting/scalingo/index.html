@@ -2538,6 +2538,10 @@
 <li>An <a href="https://openid.net/developers/how-connect-works/">OIDC</a> provider, the identity service that signs users in, with a client for Meet</li>
 <li>A <a href="https://livekit.io/">LiveKit</a> server running elsewhere, see <a href="#livekit">LiveKit</a></li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The backend runs on Python 3.15, which <code>bin/buildpack_postfrontend.sh</code> writes to <code>.python-version</code>. Scalingo offers it on the scalingo-22 stack and later.</p>
+</div>
 <h2 id="step-1-create-the-app-and-its-addons">Step 1: Create the app and its addons<a class="headerlink" href="#step-1-create-the-app-and-its-addons" title="Permanent link">&para;</a></h2>
 <p>Create the app from a clone of Meet, so the CLI adds the <code>scalingo</code> Git remote that <a href="#step-3-deploy">Step 3</a> pushes to, then add the PostgreSQL and Redis addons. They set <code>SCALINGO_POSTGRESQL_URL</code> and <code>SCALINGO_REDIS_URL</code>. Replace each <code>&lt;plan&gt;</code> with one that <code>scalingo addons-plans postgresql</code> or <code>scalingo addons-plans redis</code> lists:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/suitenumerique/meet.git
